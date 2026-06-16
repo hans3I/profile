@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+}
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+}
+
+/* Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-scroll-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee {
+  animation: marquee-scroll 40s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+    .group:hover .group-hover\:scale-105 {
+        transform: none;
+    }
+    .hover\:scale-95:active, .active\:scale-95:active {
+        transform: none;
+    }
+    .animate-marquee,
+    .animate-marquee-reverse {
+        animation: none;
+    }
+    .animate-bg-layer-1,
+    .animate-bg-layer-2 {
+        animation: none;
+    }
+}
+
+@keyframes bg-drift-1 {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+@keyframes bg-drift-2 {
+  0%, 100% { background-position: 100% 50%; }
+  33% { background-position: 0% 25%; }
+  66% { background-position: 75% 100%; }
+}
+.animate-bg-layer-1 {
+  animation: bg-drift-1 28s ease-in-out infinite;
+}
+.animate-bg-layer-2 {
+  animation: bg-drift-2 22s ease-in-out infinite;
+}
+
+.bg-layer-1 {
+  background: radial-gradient(ellipse 80% 60% at 25% 40%, rgba(180,178,190,0.35) 0%, transparent 60%), radial-gradient(ellipse 70% 70% at 70% 25%, rgba(172,176,183,0.30) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 45% 75%, rgba(183,179,174,0.28) 0%, transparent 60%);
+  background-size: 200% 200%;
+}
+
+.bg-layer-2 {
+  background: radial-gradient(ellipse 50% 50% at 60% 55%, rgba(190,188,195,0.20) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 35% 30%, rgba(178,182,185,0.18) 0%, transparent 70%);
+  background-size: 200% 200%;
+}
+
+
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+    width: 100%;
+}

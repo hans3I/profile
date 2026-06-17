@@ -31,10 +31,10 @@ const Navbar = () => {
           <a className="nav-link text-on-surface-variant hover:text-primary transition-colors font-body-base text-body-base" href="#projects">Projects</a>
           <a className="nav-link text-on-surface-variant hover:text-primary transition-colors font-body-base text-body-base" href="#experience">Experience</a>
         </div>
-        <button className={`bg-primary text-on-primary rounded-xl font-bold hover:brightness-110 hover:scale-105 active:scale-95 transition-all duration-500 whitespace-nowrap
+        <a href="mailto:hanselstevb6@gmail.com" className={`bg-primary text-on-primary rounded-xl font-bold hover:brightness-110 hover:scale-105 active:scale-95 transition-all duration-500 whitespace-nowrap
           ${isScrolled ? 'px-sm py-1 text-sm' : 'px-md py-sm'}`}>
           Contact Me
-        </button>
+        </a>
       </div>
     </nav>
   );

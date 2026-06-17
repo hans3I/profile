@@ -17,7 +17,7 @@ const Hero = () => {
               View My Work
               <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-300">arrow_forward</span>
             </a>
-            <a className="bg-tertiary-container text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-all duration-300" href="https://docs.google.com/document/d/1_JK6cjBYzgrV8qgvPiJmqDWQX2y222aI/edit?usp=sharing&ouid=114667658522469774895&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer">
+            <a className="bg-tertiary-container text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-all duration-300" href="https://drive.google.com/file/d/1A0gsDkmFCAHCYoXBZW7DxWu6n8pPD-cD/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <span className="material-symbols-outlined">download</span>
               Download CV
             </a>

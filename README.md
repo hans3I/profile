@@ -11,20 +11,20 @@ Personal portfolio built with Next.js, showcasing projects, skills, and experien
 
 ## Features
 
-- **Animated gradient background** — Two CSS keyframe layers drifting continuously
+- **Animated gradient background(WIP)** — Two CSS keyframe layers drifting continuously
 - **GitHub projects integration** — Fetches repos via GitHub API with OpenGraph previews, language colors, and topic pills
 - **Paginated project grid** — Top 3 starred + 7 most recently updated repos, 5 per page
 - **Scroll-reveal animations** — IntersectionObserver-driven reveal on scroll
 - **Marquee skill pills** — auto-scrolling tags for web dev, languages, and tools
-- **Fullscreen CTA** — Hero call-to-action expands to fill the viewport on scroll
-- **Material Design 3** — Custom color tokens and elevation surfaces
+- **Fullscreen CTA(WIP)** — Hero call-to-action expands to fill the viewport on scroll
+- **Material Design 3** — Custom color tokens and elevation surfaces 
 - **Responsive** — Mobile-first layout with glassmorphism cards
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/hans3I/portofolio.git
-cd portofolio
+git clone https://github.com/hans3I/profile.git
+cd profile
 npm install
 npm run dev
 ```

@@ -295,6 +295,7 @@ export const TIMELINE: { when: string; where: string; what: string; more?: strin
 
 export const EMAIL = "hanselstevb6@gmail.com";
 export const SOCIALS: Link[] = [
+  { label: "CV", href: "/Hansel_Stevan_Boike_CV.pdf" },
   { label: "GitHub", href: "https://github.com/hans3I" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hansel-stevan-boike-b6751b459" },
   { label: "Instagram", href: "https://www.instagram.com/hanselstevb/" },

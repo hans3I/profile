@@ -19,7 +19,6 @@ export const PROJECTS: Project[] = [
     about: "A web simulation that counts vehicles in road photos and gives the busiest lane the green light first.",
     note: "YOLOv8, FastAPI, Next.js",
     links: [
-      { label: "Try it", href: "https://traffic-density.vercel.app" },
       { label: "Code", href: "https://github.com/hans3I/traffic-density" },
     ],
   },

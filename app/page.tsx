@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Flow from "@/components/Flow";
 import { EMAIL, MORE, PROJECTS, SKILLS_WIDE, SOCIALS, TIMELINE, type Link } from "@/lib/content";
 
@@ -26,7 +27,7 @@ export default function Home() {
       <main className="work" id="work">
         <h2>Here are a few that got loose</h2>
         {PROJECTS.map((p) => (
-          <article key={p.title} className="project" data-color={p.color} data-art={p.art} data-image={p.image} data-melts={p.melts}>
+          <article key={p.title} className="project" data-color={p.color} data-image={p.picture.src} data-ratio={p.picture.height / p.picture.width} data-alt={p.picture.alt}>
             <h3 className="sr">{p.title}</h3>
             <div className="panel" />
             <div className="caption">
@@ -41,6 +42,7 @@ export default function Home() {
           <ul>
             {MORE.map((m) => (
               <li key={m.title}>
+                {m.picture && <Image {...m.picture} alt={m.picture.alt} sizes="(max-width: 760px) 92vw, 45vw" />}
                 <h3>{m.title}</h3>
                 <p>{m.about}</p>
                 <Links title={m.title} links={m.links} />

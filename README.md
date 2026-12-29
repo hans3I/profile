@@ -17,9 +17,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Projects, skills, studies, roles and contact links are in `lib/content.ts`.
 
-- `PROJECTS` are the large ones. Each needs a `picture` from `public/projects/`, with its size and a short description.
-- `MORE` is the shorter list of prototypes and work in development. Its pictures are optional.
-- `SKILLS_WIDE` and `SKILLS_TALL` hold the same skills, broken into lines for wide screens and phones.
+- `FEATURED`, `DATA` and `BUILDING` are the three project groups. The first two need a `picture` from `public/projects/`, with its size and a short description; in `BUILDING` it is optional.
+- Each project says what was `learned` and which `skills` it used. `insight` is what the data or tests showed.
+- `TOOLBOX` lists the skills, and where each one was used. Links such as `#ev` jump to a project's `id`.
 
 The headline is in `app/page.tsx` (for screen readers) and at the top of `lib/flow.js` (the drawn letters). Change both.
 

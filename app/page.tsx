@@ -118,7 +118,10 @@ export default function Home() {
           <h3 className="sr">Studies and roles</h3>
           <ol>
             {TIMELINE.map((t) => (
-              <li key={t.where}>{t.when}<strong>{t.where}</strong>{t.what}</li>
+              <li key={t.where}>
+                {t.when}<strong>{t.where}</strong><span><Numbers>{t.what}</Numbers></span>
+                {t.more?.map((m) => <p key={m}>{m}</p>)}
+              </li>
             ))}
           </ol>
         </div>

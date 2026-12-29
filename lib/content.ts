@@ -282,7 +282,7 @@ export const TIMELINE = [
   { when: "2024 to now", where: "Universitas Padjadjaran", what: "Bachelor’s in Informatics Engineering" },
   { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students" },
   { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants" },
-  { when: "February 2026 to now", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association" },
+  { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association" },
 ];
 
 export const EMAIL = "hanselstevb6@gmail.com";

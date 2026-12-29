@@ -277,9 +277,13 @@ export const TOOLBOX: { title: string; skills: { name: string; used: Use[] }[] }
   },
 ];
 
-export const TIMELINE = [
-  { when: "2021 to 2024", where: "SMAK 4 Penabur Jakarta", what: "Science track" },
-  { when: "2024 to now", where: "Universitas Padjadjaran", what: "Bachelor’s in Informatics Engineering" },
+export const TIMELINE: { when: string; where: string; what: string; more?: string[] }[] = [
+  { when: "2021 to 2024", where: "SMAK 4 Penabur Jakarta", what: "Science track", more: [
+    "Informatics & Technology Science Club: C++, algorithms, data visualisation, web programming, microcontrollers and sensors",
+    // The word joiner keeps OSN-K on one line.
+    "Trained for contests, from the PENABUR selection to the OSN-\u2060K Informatics stage",
+  ] },
+  { when: "2024 to now", where: "Universitas Padjadjaran", what: "Bachelor’s in Informatics Engineering, GPA 3.59/4.00" },
   { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students" },
   { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants" },
   { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association" },

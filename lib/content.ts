@@ -287,10 +287,15 @@ export const TIMELINE: { when: string; where: string; what: string; more?: strin
   { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students" },
   { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants" },
   { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association" },
+  { when: "November to December 2026", where: "Yayasan Wiyata Bakti Cendekia", what: "Requirements and UX intern on a digital clinic, in a team of 15 students", more: [
+    "Worked on the web admin side of a telemedicine service with apps for patients and health workers",
+    "Takeaway: settle the first phase early, and check that the prototype and the database agree before coding",
+  ] },
 ];
 
 export const EMAIL = "hanselstevb6@gmail.com";
 export const SOCIALS: Link[] = [
   { label: "GitHub", href: "https://github.com/hans3I" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hansel-stevan-boike-b6751b459" },
   { label: "Instagram", href: "https://www.instagram.com/hanselstevb/" },
 ];

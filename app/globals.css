@@ -123,16 +123,19 @@ html { background: var(--ground); }
 .time svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .time ol {
   list-style: none; padding: 110px clamp(20px, 3vw, 48px) 40px;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 2vw, 32px);
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(16px, 2vw, 32px);
 }
 .time li { position: relative; font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.4; }
 .time li p { margin-top: 0.6em; }
 .time li > strong { display: block; margin: 0.3em 0 0.25em; font-size: 1.25em; font-weight: 700; line-height: 1.2; color: var(--sky); }
+/* Six columns need room, so the line runs downwards on tablets and phones. */
+@media (max-width: 1000px) {
+  .time ol { display: block; padding: 0 20px 24px 76px; }
+  .time li + li { margin-top: 40px; }
+}
 @media (max-width: 760px) {
   .about-intro { grid-template-columns: 1fr; }
   .about .portrait { width: 70%; }
-  .time ol { display: block; padding: 0 20px 24px 76px; }
-  .time li + li { margin-top: 40px; }
 }
 /* The closing ribbon floats in the ground, and all of it is the email link. */
 .contact {

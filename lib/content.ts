@@ -1,24 +1,21 @@
 export type Link = { label: string; href: string };
 
+export type Picture = { src: string; width: number; height: number; alt: string };
+
 export type Project = {
   title: string;
-  color: "pink" | "marigold";
-  /** Name of the drawing in lib/flow.js. */
-  art: "traffic" | "headlines" | "forest" | "demand" | "birds" | "route" | "fish";
+  color: "mist" | "sky";
   about: string;
   note: string;
+  picture: Picture;
   links?: Link[];
-  /** Path to a real picture, used instead of the drawing. */
-  image?: string;
-  /** Lets the artwork fade into the page's own blue. */
-  melts?: boolean;
 };
 
 export const PROJECTS: Project[] = [
   {
     title: "Traffic Light AI",
-    color: "pink",
-    art: "traffic",
+    picture: { src: "/projects/traffic-light-ai.webp", width: 1600, height: 918, alt: "The dashboard showing two roads, with boxes around each vehicle found and the counts below" },
+    color: "mist",
     about: "A web simulation that counts vehicles in road photos and gives the busiest lane the green light first.",
     note: "YOLOv8, FastAPI, Next.js",
     links: [
@@ -28,55 +25,75 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Headline check",
-    color: "marigold",
-    art: "headlines",
+    picture: { src: "/projects/headline-check.webp", width: 1600, height: 939, alt: "Chart from the report: matching headlines share slightly more wording with their article than mismatched ones" },
+    color: "sky",
     about: "A language task: does the headline match the article beneath it? Scored an F1 of 0.921.",
     note: "Top 12, IFEST UNPAD 2026",
   },
   {
     title: "Forest Guardian",
-    color: "pink",
-    art: "forest",
+    picture: { src: "/projects/forest-guardian.webp", width: 1024, height: 572, alt: "Storyboard sketch: the player chops down a sick tree in the forest" },
+    color: "mist",
     about: "A virtual forest to look after: scan for sick trees, replant, put out fires. I led the team of four, modelled early props, built a first live status display and kept the report current.",
     note: "Unity VR for Meta Quest, course project",
     links: [{ label: "Code", href: "https://github.com/ikanhiusukamakanikan/ProjekIMK" }],
   },
   {
     title: "EV demand",
-    color: "marigold",
-    art: "demand",
+    picture: { src: "/projects/ev-demand.webp", width: 1600, height: 920, alt: "Chart of average charging use by hour, highest around midday and early evening" },
+    color: "sky",
     about: "Forecasting how much charging electric vehicles will need. Scored an RMSE of 0.068.",
     note: "Top 13, ISFEST 2026",
   },
   {
     title: "Bird calls",
-    color: "pink",
-    art: "birds",
+    picture: { src: "/projects/bird-calls.webp", width: 1437, height: 938, alt: "Spectrograms of six recordings from three kinds of bird" },
+    color: "mist",
     about: "Telling birds apart by sound, and spotting calls that match none of the known ones. Scored an F1 of 0.591.",
     note: "Top 32, NPC DSC 2026",
   },
   {
     title: "Last mile",
-    color: "marigold",
-    art: "route",
+    picture: { src: "/projects/last-mile.webp", width: 1600, height: 971, alt: "Chart comparing costs: the quick method is far cheaper than the exact one in both fuel price scenarios" },
+    color: "sky",
     about: "Plans a courier’s route to 13 customers two ways, quick or exact, and compares what each one costs. I wrote the quick method and the data loader.",
     note: "Python, team of five",
     links: [{ label: "Code", href: "https://github.com/hans3I/UAS-Praktikum-Analgo" }],
   },
   {
     title: "PixelFish",
-    color: "pink",
-    art: "fish",
-    melts: true,
+    picture: { src: "/projects/pixelfish.webp", width: 1600, height: 583, alt: "A captured frame of the fishing bar, above the two outlines the bot picks out of it" },
+    color: "mist",
     about: "A bot that watches the screen, works out what is happening and decides its next move.",
     note: "Python, OpenCV",
   },
 ];
 
-export const MORE: { title: string; about: string; links?: Link[] }[] = [
+export const MORE: { title: string; about: string; picture?: Picture; links?: Link[] }[] = [
   {
     title: "Fishing & Chilling",
+    picture: { src: "/projects/fishing-chilling.webp", width: 1200, height: 694, alt: "A player fishing from a wooden pier below a red and white lighthouse" },
     about: "In development. A calm Roblox fishing game with five zones, changing weather, quests and fish to collect.",
+  },
+  {
+    title: "PanganBantu",
+    picture: { src: "/projects/pangan-bantu.webp", width: 1200, height: 750, alt: "The home screen with a three-day menu, its cost and the savings from food already in stock" },
+    about: "Prototype. Plans meals and a shopping list around a budget and what is already in the kitchen.",
+  },
+  {
+    title: "Talking about AI",
+    picture: { src: "/projects/talking-about-ai.webp", width: 1200, height: 750, alt: "A dashboard chart of comments per month from 2023 to 2026" },
+    about: "Team of three. Measures how people in Indonesia feel about AI at work and in education, from online comments.",
+    links: [{ label: "Code", href: "https://github.com/hans3I/telematika-topik3" }],
+  },
+  {
+    title: "Nutrition calculator",
+    picture: { src: "/projects/nutrition-calculator.webp", width: 1200, height: 697, alt: "Results screen with daily energy, protein, carbohydrate and fat" },
+    about: "Team project. Works out daily energy needs and the nutrition in a meal, entirely in the browser.",
+    links: [
+      { label: "Try it", href: "https://nutrition-calculator-drab.vercel.app" },
+      { label: "Code", href: "https://github.com/hans3I/nutrition-calculator" },
+    ],
   },
   {
     title: "nfwm",
@@ -84,25 +101,8 @@ export const MORE: { title: string; about: string; links?: Link[] }[] = [
     links: [{ label: "Code", href: "https://github.com/hans3I/nfwm" }],
   },
   {
-    title: "PanganBantu",
-    about: "Prototype. Plans meals and a shopping list around a budget and what is already in the kitchen.",
-  },
-  {
     title: "Detektif Kemasan",
     about: "Prototype for AIC 2026. Reads customer complaints and ranks where in the supply chain the problem probably began.",
-  },
-  {
-    title: "Talking about AI",
-    about: "Team of three. Measures how people in Indonesia feel about AI at work and in education, from online comments.",
-    links: [{ label: "Code", href: "https://github.com/hans3I/telematika-topik3" }],
-  },
-  {
-    title: "Nutrition calculator",
-    about: "Team project. Works out daily energy needs and the nutrition in a meal, entirely in the browser.",
-    links: [
-      { label: "Try it", href: "https://nutrition-calculator-drab.vercel.app" },
-      { label: "Code", href: "https://github.com/hans3I/nutrition-calculator" },
-    ],
   },
 ];
 

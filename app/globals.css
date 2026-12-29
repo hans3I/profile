@@ -1,18 +1,18 @@
 :root {
-  --marigold: #ffb52e;
-  --plum: #4b0b3f;
-  --pink: #ff9ccb;
-  --ultramarine: #1e1a8c;
+  --sky: #a9c8de;
+  --deep: #1c5475;
+  --mist: #f1f5f8;
+  --ground: #10243e;
 }
 * { box-sizing: border-box; margin: 0; }
 /* The page ends in the last wave's color, so whatever comes next starts inside it. */
-html { background: var(--ultramarine); }
+html { background: var(--ground); }
 .hero { height: 210vh; height: 210svh; }
 .stage {
   position: sticky; top: 0;
   height: 100vh; height: 100svh;
   overflow: hidden;
-  background: var(--marigold);
+  background: var(--sky);
 }
 .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage text, .work text, .about text, .contact text { font-family: "Anybody", "Arial Black", sans-serif; font-weight: 850; word-spacing: 0.1em; }
@@ -22,14 +22,14 @@ html { background: var(--ultramarine); }
   top: clamp(20px, 3.4vh, 36px); left: clamp(20px, 3vw, 48px);
   max-width: 27ch; text-wrap: balance;
   font: 600 clamp(16px, 1.35vw, 20px)/1.35 "Anybody", Arial, sans-serif;
-  color: var(--plum);
+  color: var(--deep);
 }
 /* Work rides up inside the hero's last wave: no edge, no new background. */
 .work {
   position: relative; z-index: 1;
   margin-top: -90vh; margin-top: -90svh;
   padding-bottom: 0;
-  color: var(--pink);
+  color: var(--mist);
   font-family: "Anybody", Arial, sans-serif;
   overflow-x: clip;
 }
@@ -49,21 +49,22 @@ html { background: var(--ultramarine); }
 .panel svg { display: block; width: 100%; }
 .caption { padding: 0 clamp(20px, 3vw, 48px) 2.2vw clamp(20px, 2.4vw, 40px); }
 .caption p { max-width: 26ch; font-size: clamp(16px, 1.35vw, 20px); font-weight: 500; line-height: 1.45; }
-.caption p + p { margin-top: 0.6em; color: var(--marigold); }
+.caption p + p { margin-top: 0.6em; color: var(--sky); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 0.5em; }
 .links a, .more a {
   display: inline-block; padding: 6px 0;
-  color: var(--pink); font-size: clamp(16px, 1.35vw, 20px); font-weight: 500;
+  color: var(--mist); font-size: clamp(16px, 1.35vw, 20px); font-weight: 500;
   text-underline-offset: 0.25em;
 }
-.links a:focus-visible, .more a:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; border-radius: 2px; }
+.links a:focus-visible, .more a:focus-visible { outline: 3px solid var(--mist); outline-offset: 4px; border-radius: 2px; }
 
-/* Smaller work, set as loose lines that drift across the blue. */
+/* Smaller work, set as loose lines that drift across the ground. */
 .more { padding: 0 clamp(20px, 3vw, 48px) clamp(90px, 18vh, 190px); }
 .work .more h2 { margin: 0 0 clamp(36px, 7vh, 76px); }
 .more ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vh, 72px) clamp(32px, 6vw, 96px); }
 .more li:nth-child(even) { transform: translateY(clamp(24px, 5vh, 52px)); }
-.more h3 { font-size: clamp(26px, 3vw, 44px); font-weight: 800; line-height: 1.1; color: var(--marigold); }
+.more img { display: block; width: 100%; height: auto; margin-bottom: 20px; border-radius: 6px; }
+.more h3 { font-size: clamp(26px, 3vw, 44px); font-weight: 800; line-height: 1.1; color: var(--sky); }
 .more p { max-width: 42ch; margin-top: 0.5em; font-size: clamp(16px, 1.35vw, 20px); font-weight: 500; line-height: 1.45; }
 @media (max-width: 760px) {
   .more ul { grid-template-columns: 1fr; }
@@ -80,7 +81,7 @@ html { background: var(--ultramarine); }
 .about {
   position: relative; z-index: 1;
   padding-bottom: clamp(110px, 24vh, 240px);
-  color: var(--pink);
+  color: var(--mist);
   font-family: "Anybody", Arial, sans-serif;
   overflow-x: clip;
 }
@@ -98,14 +99,14 @@ html { background: var(--ultramarine); }
   display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 2vw, 32px);
 }
 .time li { position: relative; font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.4; }
-.time strong { display: block; margin: 0.3em 0 0.25em; font-size: 1.25em; font-weight: 700; line-height: 1.2; color: var(--marigold); }
+.time strong { display: block; margin: 0.3em 0 0.25em; font-size: 1.25em; font-weight: 700; line-height: 1.2; color: var(--sky); }
 @media (max-width: 760px) {
   .about-intro { grid-template-columns: 1fr; }
   .about h2 { max-width: none; }
   .time ol { display: block; padding: 0 20px 24px 76px; }
   .time li + li { margin-top: 40px; }
 }
-/* The closing ribbon floats in the ultramarine, and all of it is the email link. */
+/* The closing ribbon floats in the ground, and all of it is the email link. */
 .contact {
   position: relative; z-index: 1;
   padding-bottom: clamp(36px, 7vh, 72px);
@@ -117,7 +118,7 @@ html { background: var(--ultramarine); }
 .ribbon {
   position: absolute; left: 0; right: 0;
   display: flex; align-items: center; justify-content: center;
-  color: var(--plum); text-decoration: none;
+  color: var(--deep); text-decoration: none;
 }
 .ribbon span {
   font-size: clamp(24px, 4vw, 60px); font-weight: 700; line-height: 1.2;
@@ -126,18 +127,18 @@ html { background: var(--ultramarine); }
 }
 .ribbon:hover span { text-underline-offset: 0.3em; }
 .ribbon:focus-visible { outline: none; }
-.ribbon:focus-visible span { outline: 4px solid var(--plum); outline-offset: 0.3em; border-radius: 4px; }
+.ribbon:focus-visible span { outline: 4px solid var(--deep); outline-offset: 0.3em; border-radius: 4px; }
 .ends {
   display: flex; flex-wrap: wrap; gap: 4px clamp(24px, 6vw, 88px);
   margin: clamp(48px, 10vh, 100px) clamp(20px, 3vw, 48px) 0;
 }
 .top {
   display: inline-block; padding: 10px 0;
-  color: var(--pink);
+  color: var(--mist);
   font-size: clamp(16px, 1.35vw, 20px); font-weight: 500;
   text-underline-offset: 0.25em;
 }
-.top:focus-visible { outline: 3px solid var(--pink); outline-offset: 6px; border-radius: 2px; }
+.top:focus-visible { outline: 3px solid var(--mist); outline-offset: 6px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { .ribbon span { transition: none; } }
 .sr {
   position: absolute; width: 1px; height: 1px;

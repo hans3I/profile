@@ -87,7 +87,11 @@ export default function Portrait() {
       <svg className="ropes" aria-hidden="true">{["edge", "core", "twist"].map((part) => <path key={part} className={`rope ${part}`} />)}</svg>
       <span className="nail" aria-hidden="true" />
       <div className="hang">
-        <Image className="portrait" src="/hansel.webp" width={899} height={1301} alt="Hansel in a dark polo shirt, sticking out his tongue a little" sizes="300px" loading="eager" draggable={false} />
+        {/* A moving picture that loops. Visitors who prefer less motion get its first frame. */}
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcSet="/hansel-still.webp" />
+          <Image className="portrait" src="/hansel.webp" width={297} height={412} alt="Hansel laughing in a photo booth, then sticking out his tongue next to someone else" unoptimized loading="eager" draggable={false} />
+        </picture>
         <Image className="wood" src="/art/wood.webp" width={900} height={1180} alt="" sizes="380px" loading="eager" draggable={false} />
         <Scene name="peek" className="peek" />
       </div>

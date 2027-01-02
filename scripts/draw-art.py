@@ -72,7 +72,7 @@ class Page:
         c = tone(color) if isinstance(color, str) else color
         old = self.a[box]
         new = k + old * (1 - k)
-        self.rgb[box] = np.where(new[..., None] > 0, (c * k[..., None] * (1 - (0 if color == "yellow" else 0.12) * old[..., None]) + self.rgb[box] * (old * (1 - k))[..., None]) / np.maximum(new, 1e-6)[..., None], 0)
+        self.rgb[box] = np.where(new[..., None] > 0, (c * k[..., None] * (1 - (0 if not isinstance(color, str) or color == "yellow" else 0.12) * old[..., None]) + self.rgb[box] * (old * (1 - k))[..., None]) / np.maximum(new, 1e-6)[..., None], 0)
         self.a[box] = new
 
     def line(self, pts, color="ink", width=5, press=0.8, passes=2):
@@ -400,6 +400,79 @@ def hero():
     weather()
 
 
+# Each section of the page is a sheet of its own colour: the paper, and the crayons rubbed over it.
+# Read from top to bottom they are one day, from noon to dusk.
+SHEETS = {
+    "noon": ("#ffe48f", ["#ffdb74", "#ffeeb8", "#ffe07f", "#ffd35f"], ["#f5b81f", "#f2902f", "#ffc93d"]),
+    "sunset": ("#ffc7b0", ["#ffb99d", "#ffdac9", "#ffc0a6", "#ffb7ab"], ["#ef7f5c", "#e5636d", "#f6ab3c"]),
+    "dusk": ("#d3c6f3", ["#c8b8f0", "#e2dafa", "#ccc0f2", "#c3c3f4"], ["#9a6bd0", "#7a74d6", "#b57bd0"]),
+}
+
+
+def colour(hexa):
+    return np.array([int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+
+
+def sheet(name):
+    """A seamless piece of coloured paper. A stroke that leaves on one side comes back in on the other."""
+    base, rubs, _ = SHEETS[name]
+    s = 720
+    pg = Page(s, s)
+    pg.tooth = 0.65 * noise(s, s, 1.1, True) + 0.35 * noise(s, s, 4, True)
+    for _ in range(330):
+        x, y, l = rng.uniform(0, s), rng.uniform(0, s), rng.uniform(70, 260)
+        a = {"noon": -0.9, "sunset": 0.06, "dusk": 0.85}[name] + rng.normal(0, 0.2)
+        t = np.linspace(0, 1, 6)
+        pts = np.c_[x + t * l * np.cos(a), y + t * l * np.sin(a) + np.sin(t * 3) * rng.normal(0, 12)]
+        width, press, c = rng.uniform(9, 26), 0.5 + rng.normal(0, 0.1), colour(str(rng.choice(rubs)))
+        state = rng.bit_generator.state
+        for dx in (-s, 0, s):
+            for dy in (-s, 0, s):
+                rng.bit_generator.state = state
+                pg.stroke(pts + [dx, dy], width, press, c)
+    flat = colour(base) * (1 - pg.a[..., None]) + pg.rgb * pg.a[..., None]
+    Image.fromarray((flat.clip(0, 1) * 255).astype("uint8")).save(OUT / f"sheet-{name}.webp", quality=62, method=6)
+
+
+def glow(name):
+    """What shines behind a section's title: rays at noon, a low sun at sunset, circles of stars at dusk."""
+    w, h = 1500, 640
+    pg = Page(w, h)
+    colours = [colour(c) for c in SHEETS[name][2]]
+    pick = lambda: colours[int(rng.integers(len(colours)))]
+    if name == "noon":
+        for a in np.linspace(0, 2 * np.pi, 46, endpoint=False):
+            a += rng.normal(0, 0.03)
+            d = np.array([np.cos(a), np.sin(a) * 0.43])
+            r0, r1 = rng.uniform(480, 530), rng.uniform(590, 690)
+            pg.stroke(np.array([w / 2, h / 2]) + np.outer([r0, (r0 + r1) / 2, r1], d), rng.uniform(13, 24), 0.7, pick())
+    elif name == "sunset":
+        for r in np.arange(190, 640, 50):
+            r += rng.normal(0, 7)
+            t = np.linspace(np.pi * 1.02, np.pi * 1.98, 60)
+            pg.stroke(np.c_[w / 2 + r * 1.14 * np.cos(t), h - 30 + r * 0.92 * np.sin(t) + gaussian_filter(rng.normal(0, 14, 60), 4)], rng.uniform(13, 24), 0.62 - r / 2600, pick())
+    else:
+        for i in range(32):
+            a, r = i / 32 * 2 * np.pi + rng.normal(0, 0.06), rng.uniform(0.78, 0.98)
+            x, y, q = w / 2 + np.cos(a) * r * 690, h / 2 + np.sin(a) * r * 270, rng.uniform(13, 36)
+            if i % 3:
+                t = np.linspace(0.1, 1, 60)
+                pg.stroke(np.c_[x + q * t * np.cos(t * 13 + i), y + q * t * np.sin(t * 13 + i)], rng.uniform(4, 6), 0.74, pick())
+            else:
+                for k in range(4):
+                    d = np.array([np.cos(k * np.pi / 4 + 0.2), np.sin(k * np.pi / 4 + 0.2)]) * q
+                    pg.stroke([[x, y] - d, [x, y] + d], rng.uniform(5, 9), 0.76, pick())
+    pg.save(f"glow-{name}", 66)
+
+
+def sections():
+    global rng
+    rng = np.random.default_rng(23)
+    for name in SHEETS:
+        sheet(name)
+        glow(name)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     sky()
@@ -443,6 +516,7 @@ def main():
     ring()
     airplane()
     royal()
+    sections()
 
 
 if __name__ == "__main__":

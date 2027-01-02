@@ -11,7 +11,7 @@ export default function Scrawl({ children, seed = 1, by = 1 }: { children: strin
         {children.split(" ").map((word, w) => (
           <span key={w}>
             {w > 0 && " "}
-            <span className="word">
+            <span className="word" style={{ "--n": w } as CSSProperties}>
               {[...word].map((letter, i) => (
                 <span key={i} style={{ "--r": `${(noise(n++) * 11 * by).toFixed(1)}deg`, "--y": `${(noise(n++) * 0.13 * by).toFixed(3)}em`, "--z": (1 + noise(n++) * 0.16 * by).toFixed(3) } as CSSProperties}>{letter}</span>
               ))}

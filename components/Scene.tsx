@@ -42,7 +42,7 @@ function start(draw: Running) {
   frame ||= requestAnimationFrame(tick);
 }
 
-/** Lets another part of the page set off a scene, such as the Copy button and the paper plane. */
+/** Lets another part of the page set off a scene, such as the Copy button and the paper plane. Lively.tsx sends the canvas itself. */
 export const poke = (name: string) => document.dispatchEvent(new CustomEvent("poke", { detail: name }));
 
 /** A small drawing that moves. It is decoration, so screen readers skip it. */
@@ -96,7 +96,7 @@ export default function Scene({ name, className = "" }: { name: string; classNam
     canvas.addEventListener("pointerenter", () => { over = true; }, { signal });
     canvas.addEventListener("pointerleave", () => { over = false; }, { signal });
     canvas.addEventListener("click", go, { signal });
-    document.addEventListener("poke", (e) => (e as CustomEvent).detail === name && go(), { signal });
+    document.addEventListener("poke", (e) => [name, canvas].includes((e as CustomEvent).detail) && go(), { signal });
     return () => { stop.abort(); watch.disconnect(); running.delete(render); visible = false; };
   }, [name, w, h, draw, click]);
 

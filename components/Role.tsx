@@ -39,7 +39,7 @@ export default function Role({ name, when, role }: { name: string; when: string;
               </button>
             </header>
             {photos.length > 0
-              ? <div className="photos" data-count={Math.min(photos.length, 3)}>{photos.slice(0, 3).map((p) => <div key={p.src} className="shot"><Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 90vw, 600px" /></div>)}</div>
+              ? <div className="photos" data-count={Math.min(photos.length, 3)}>{photos.slice(0, 3).map((p) => <div key={p.src} className="shot" style={{ "--ratio": p.width / p.height } as CSSProperties}><Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 90vw, 540px" /></div>)}</div>
               : <div className="shot"><Scene name={scene} /></div>}
             <div className="did">
               <h3>{title}</h3>

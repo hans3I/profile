@@ -510,10 +510,11 @@ footer .back { fill: #a9d2ee; }
 @keyframes twinkle { 50% { opacity: 0.3; scale: 0.72; } }
 /* Small movements. None of them run when the visitor asks for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  @media (scripting: enabled) {
-    /* Sideways pulls move the picture; up and down still scrolls the page on a phone. */
-    .hang { pointer-events: auto; cursor: grab; touch-action: pan-y; will-change: transform; }
-    .hang .scene { cursor: inherit; touch-action: inherit; }
+  @media (scripting: enabled) { .hang { will-change: transform; } }
+  /* Only a mouse can pull the picture. On a touch screen it just hangs there, and a finger on it scrolls the page. */
+  @media (scripting: enabled) and (hover: hover) and (pointer: fine) {
+    .hang { pointer-events: auto; cursor: grab; }
+    .hang .scene { cursor: inherit; }
     [data-held] .hang, :root:has([data-held]) { cursor: grabbing; }
   }
   :is(.role, .works-page)[open] { animation: page-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }

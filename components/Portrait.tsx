@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 import Scene, { poke } from "@/components/Scene";
 import { createSwing, ropePath } from "@/lib/swing";
 
-/** Hansel's picture in a thin wooden frame on a rope. Pull it, throw it, or tap it; lib/swing.js does the physics.
+/** Hansel's picture in a thin wooden frame on a rope. Pull it, throw it, or click it with a mouse; lib/swing.js does the physics.
+    Touch does nothing, so a finger on the picture simply scrolls the page.
     Without scripts, or for visitors who prefer less motion, it simply hangs there. */
 export default function Portrait() {
   const ref = useRef<HTMLDivElement>(null);
@@ -51,7 +52,7 @@ export default function Portrait() {
     };
 
     hang.addEventListener("pointerdown", (e) => {
-      if (still.matches || e.button || finger) return;
+      if (still.matches || e.pointerType === "touch" || e.button || finger) return;
       finger = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
       swing.grab(...place(e));
       box.dataset.held = "";

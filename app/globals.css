@@ -107,9 +107,9 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 /* Until the script draws the real rope, a straight one holds the picture. */
 .photo:has(.rope:not([d]))::before { content: ""; position: absolute; left: calc(50% - 4px); top: 0; width: 8px; height: calc(var(--rope) + 14px); background: #d9a860; border: solid var(--ink); border-width: 0 1.5px; }
 .hang { position: relative; aspect-ratio: 900 / 1180; transform-origin: 50% 3.73%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.portrait { position: absolute; left: 21%; top: 31.2%; width: 58%; height: 54.5%; object-fit: cover; object-position: 50% 12%; }
-.royal { position: relative; }
-.peek { position: absolute; z-index: 2; left: 26.5%; bottom: 77.2%; width: 80px !important; translate: -50% 0; }
+.portrait { position: absolute; left: 15%; top: 16%; width: 70%; height: 76.4%; object-fit: cover; object-position: 42% 50%; }
+.wood { position: relative; }
+.peek { position: absolute; z-index: 2; left: 84%; bottom: 86.6%; width: 80px !important; translate: -50% 0; }
 .hero .water { position: absolute; left: 0; right: 0; bottom: -1px; fill: url(#paper); pointer-events: none; }
 .hero .back { fill: #8fcbee; }
 .hero .front { z-index: 2; }
@@ -536,6 +536,15 @@ footer .back { fill: #a9d2ee; }
   .project, .row, .card, .me, .history, .note, .socials a, .time li { transition: transform 0.25s ease-out, box-shadow 0.25s ease-out; }
   .doodle, .time li::before, .write, .tool-group button { transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), rotate 0.2s, scale 0.2s; }
 
+  /* The bar keeps its place in the page and only moves, so nothing below it jumps. A keyboard always brings it back. */
+  .nav { transition: transform 0.38s cubic-bezier(0.3, 0.9, 0.3, 1); }
+  .nav .wrap, .nav .home, .nav ul { transition: transform 0.3s ease; }
+  .nav .home { transform-origin: 0 50%; }
+  .nav ul { transform-origin: 100% 50%; }
+  .nav[data-slim] { transform: translateY(-10px); }
+  .nav[data-slim] .wrap { transform: translateY(5px); }
+  .nav[data-slim] :is(.home, ul) { transform: scale(0.94); }
+  .nav[data-away]:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 6px)); }
   .nav ul::after { transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s; }
 
   .shot { transition: transform 0.3s ease; }

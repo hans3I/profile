@@ -4,6 +4,7 @@ import Crew from "@/components/Crew";
 import Doodle from "@/components/Doodle";
 import { Email, JakartaTime, ToTop } from "@/components/Ending";
 import Figure, { Scores, Swaps } from "@/components/Figures";
+import Glide from "@/components/Glide";
 import Lively from "@/components/Lively";
 import MoreWorks from "@/components/MoreWorks";
 import Nav from "@/components/Nav";
@@ -204,6 +205,7 @@ export default function Home() {
     <>
       <Nav />
       <Lively />
+      <Glide />
       <svg className="defs" aria-hidden="true">
         {["red", "orange", "blue"].map((color) => (
           <pattern key={color} id={`hatch-${color}`} width="230" height="230" patternUnits="userSpaceOnUse">

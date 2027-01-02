@@ -95,8 +95,6 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 .ways .go { background: url("/art/button.webp") center / 100% 100%; }
 .ways a:hover { text-decoration: underline; }
 .hero h1 { position: relative; padding-top: 28px; line-height: 1.02; pointer-events: none; }
-/* A little white paint around the letters keeps them readable over the sky. */
-.hero h1 .word, .paint { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 1px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 3px #fff); }
 .last { display: flex; align-items: flex-end; line-height: 1; }
 /* The picture hangs from the top of the sky, in front of everything, and can be pulled around. */
 .photo { --rope: 84px; position: relative; z-index: 3; flex: none; align-self: flex-start; width: 360px; margin-top: -34px; padding: var(--rope) 0 104px; pointer-events: none; }
@@ -159,8 +157,6 @@ footer .water { background: var(--dusk) url("/art/sheet-dusk.webp") 0 0 / 720px;
 .title.night { min-height: 0; padding: 24px 20px 34px; }
 .title h2 { max-width: 8.5em; font-size: clamp(60px, 11.4vw, 138px); line-height: 0.95; }
 .title .lead { max-width: 30em; margin-top: 20px; color: var(--ink); font-size: clamp(18px, 1.7vw, 21px); font-weight: 550; line-height: 1.45; text-wrap: balance; }
-/* Shadows instead of a filter: a filter would repaint the word for every letter that moves. */
-.title:not(.night) h2 { text-shadow: 3px 0 #fff, -3px 1px #fff, 0 -3px #fff, 0 4px #fff, 2px 3px #fff, -2px 3px #fff; }
 .state { margin-top: 6px; font-size: 15px; color: var(--soft); }
 .state .kind { margin-right: 4px; color: var(--ink); }
 .band .back { fill: #9fcdea; }

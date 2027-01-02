@@ -42,7 +42,8 @@ components/Scrawl.tsx    Lettering in which no two letters sit the same way
 components/Figures.tsx   The figures drawn from real results, with their data
 components/Ending.tsx    The email button and the Jakarta clock
 components/Crew.tsx      The stick figures; lib/crew.js moves them
-components/MoreWorks.tsx The button that opens the other projects
+components/Portrait.tsx  The picture on a rope; lib/swing.js does the physics
+components/MoreWorks.tsx The button and the popup page with the other projects
 components/Nav.tsx       The menu, which marks the section being read
 components/Toolbox.tsx   The skill picker
 ```

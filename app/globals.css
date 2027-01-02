@@ -36,7 +36,10 @@ p { max-width: 60ch; text-wrap: pretty; }
 .lead { margin-top: 8px; color: var(--soft); }
 .num { font-weight: 650; white-space: nowrap; }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.links a { padding: 6px 0; }
+.links a, .status { padding: 6px 0; }
+.status { font-size: 15px; color: var(--soft); }
+.finding { margin-top: 14px; }
+.finding > strong:first-child { display: block; width: fit-content; padding: 0 8px 2px 0; background: url("/art/swash-yellow.webp") 0 100% / 100% 0.6em no-repeat; font-weight: 650; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mark { padding: 0 0.3em 0 0.15em; margin-left: -0.15em; background: var(--swash) 0 92% / 100% 0.5em no-repeat; }
 .defs { position: absolute; width: 0; height: 0; }
@@ -81,17 +84,33 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 .crew canvas { position: absolute; left: 0; top: 0; width: 150px; height: 150px; transform-origin: 0 0; }
 
 /* The sky. An airplane crosses behind the title, and the portrait stands in the front wave. */
-.hero { position: relative; overflow: clip; }
+.hero { position: relative; }
 .hero::before { content: ""; position: absolute; inset: 0; background: url("/art/sky.webp") center top / max(100%, 1300px) auto; opacity: 0.8; }
-.hero .wrap { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; min-height: 560px; padding-top: 48px; }
-.hero h1 { position: relative; z-index: 2; align-self: flex-start; padding-top: 28px; line-height: 1.02; pointer-events: none; }
+.hero .wrap { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; min-height: 660px; padding-top: 34px; }
+.intro { position: relative; z-index: 2; align-self: flex-start; }
+.what { max-width: 29em; margin-top: 46px; font-size: 20px; line-height: 1.45; font-weight: 550; text-shadow: 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff, 0 0 14px #fff; }
+.ways { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.ways a { padding: 10px 24px; background: url("/art/frame-ink-2.webp") center / 100% 100%, linear-gradient(var(--sheet), var(--sheet)) center / calc(100% - 10px) calc(100% - 10px) no-repeat; color: var(--ink); font-weight: 650; text-decoration: none; }
+.ways .go { background: url("/art/button.webp") center / 100% 100%; }
+.ways a:hover { text-decoration: underline; }
+.hero h1 { position: relative; padding-top: 28px; line-height: 1.02; pointer-events: none; }
 /* A little white paint around the letters keeps them readable over the sky. */
 .hero h1 .word, .paint { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 1px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 3px #fff); }
 .last { display: flex; align-items: flex-end; line-height: 1; }
-.photo { position: relative; flex: none; width: 300px; }
-.portrait { position: relative; z-index: 1; border-radius: 150px 150px 0 0; }
-.photo::after { content: ""; position: absolute; z-index: 1; inset: -11px -14px -6px; background: url("/art/arch.webp") top / 100% auto no-repeat; }
-.peek { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 2px); translate: -50% 0; }
+/* The picture hangs from the top of the sky, in front of everything, and can be pulled around. */
+.photo { --rope: 84px; position: relative; z-index: 3; flex: none; align-self: flex-start; width: 360px; margin-top: -34px; padding: var(--rope) 0 104px; pointer-events: none; }
+.ropes { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.rope { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rope.edge { stroke: var(--ink); stroke-width: 9; }
+.rope.core { stroke: #d9a860; stroke-width: 5.5; }
+.rope.twist { stroke: #7a4a22; stroke-width: 5.5; stroke-dasharray: 2 6; stroke-linecap: butt; }
+.nail { display: none; }
+/* Until the script draws the real rope, a straight one holds the picture. */
+.photo:has(.rope:not([d]))::before { content: ""; position: absolute; left: calc(50% - 4px); top: 0; width: 8px; height: calc(var(--rope) + 14px); background: #d9a860; border: solid var(--ink); border-width: 0 1.5px; }
+.hang { position: relative; aspect-ratio: 900 / 1180; transform-origin: 50% 3.73%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.portrait { position: absolute; left: 21%; top: 31.2%; width: 58%; height: 54.5%; object-fit: cover; object-position: 50% 12%; }
+.royal { position: relative; }
+.peek { position: absolute; z-index: 2; left: 26.5%; bottom: 77.2%; width: 80px !important; translate: -50% 0; }
 .hero .water { position: absolute; left: 0; right: 0; bottom: -1px; fill: url(#paper); pointer-events: none; }
 .hero .back { fill: #8fcbee; }
 .hero .front { z-index: 2; }
@@ -100,7 +119,7 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 .hero .cloud, .hero .sun { position: absolute; }
 .hero .one { left: 560px; top: 44px; width: 185px; }
 .hero .two { left: -150px; top: 236px; width: 150px; rotate: -4deg; }
-.hero .three { right: 20px; top: 8px; width: 120px; rotate: 3deg; }
+.hero .three { left: -120px; top: 26px; width: 120px; rotate: 3deg; }
 .hero .sun { right: -130px; top: 34px; width: 170px; }
 .wild { position: relative; display: flex; align-items: flex-end; margin-left: 0.12em; font-size: 2.35em; line-height: 0.78; }
 /* Drawn by title() in scripts/draw-art.py. */
@@ -117,6 +136,7 @@ section { padding-top: var(--gap); scroll-margin-top: -48px; }
 .about { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; padding-bottom: var(--gap); }
 .me { position: sticky; top: 136px; padding: 28px 32px 24px; background: var(--sheet); }
 .me p { margin-top: 14px; }
+.works section { padding-bottom: 72px; }
 .band .water, .after .water { fill: url(#paper); }
 .band .back { fill: #9fcdea; }
 .band section { padding: 48px 0 72px; }
@@ -147,11 +167,21 @@ section { padding-top: var(--gap); scroll-margin-top: -48px; }
 .project .work-text { padding: 18px 24px 22px; }
 
 .more-works { margin-top: 72px; }
-.more-works > summary { display: block; width: fit-content; margin-inline: auto; position: relative; padding: 15px 38px; background: url("/art/button.webp") center / 100% 100%; color: var(--ink); font-family: var(--font-display), Arial, sans-serif; font-size: 26px; line-height: 30px; list-style: none; }
-.more-works > summary::-webkit-details-marker { display: none; }
-.more-works > summary:hover { text-decoration: none; }
+.open-works { display: block; width: fit-content; margin-inline: auto; position: relative; padding: 15px 38px; border: 0; cursor: pointer; background: url("/art/button.webp") center / 100% 100%; color: var(--ink); font-family: var(--font-display), Arial, sans-serif; font-size: 26px; line-height: 30px; }
+/* The other projects, on a wide page laid over the sketchbook. Its title stays in view while the list scrolls. */
+.works-page { width: min(1150px, 100% - 32px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden auto; overscroll-behavior: contain; scroll-padding-top: 64px; border: 14px solid transparent; border-image: url("/art/frame-ink-1.webp") 52 / 1 / 3px stretch; background: var(--sheet) url("/art/paper.webp") 0 0 / 320px; color: var(--ink); }
+.works-page > header { position: sticky; z-index: 3; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 26px 10px; background: var(--sheet) url("/art/paper.webp") 0 0 / 320px; }
+.works-page > header::after { content: ""; position: absolute; inset: auto 0 -4px; height: 8px; background: url("/art/rule.webp") 0 0 / 2600px 8px repeat-x; pointer-events: none; }
+.works-list { padding: 0 34px 44px; }
+.works-page .row { scroll-margin-top: 112px; }
+/* Without scripts nothing can open it, so it simply lies on the page. */
+@media (scripting: none) {
+  .works-page { display: block; position: static; width: auto; max-height: none; border: 0; background: none; }
+  .open-works, .works-page > header { display: none; }
+}
 .puller { position: absolute; right: 100%; bottom: -8px; max-width: none; }
-#data, #building { padding-top: 64px; }
+#data { padding-top: 36px; }
+#building { padding-top: 64px; }
 
 .row { display: grid; grid-template-columns: 400px 1fr; gap: 48px; align-items: center; margin-top: 150px; }
 .row:first-of-type { margin-top: 130px; }
@@ -195,7 +225,8 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .card { grid-column: span 2; background: var(--sheet); }
 .card img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .card-text { padding: 20px 22px 22px; }
-.card h3 + p { margin-top: 8px; }
+.card .quiet + h3 { margin-top: 10px; }
+.card h3 + p { margin-top: 10px; }
 .card p { font-size: 16px; line-height: 1.55; }
 .card .quiet { font-size: 15px; }
 .card:nth-child(n + 6) { grid-column: span 3; }
@@ -222,9 +253,9 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .see-role:hover { background-image: url("/art/frame-ink-1.webp"), url("/art/button.webp"); background-size: 100% 100%; }
 
 /* A page about one role, laid over the sketchbook. */
-:root:has(.role[open]) { overflow: hidden; padding-right: var(--bar, 0); }
+:root:has(:is(.role, .works-page)[open]) { overflow: hidden; padding-right: var(--bar, 0); }
 .role { width: min(860px, 100% - 32px); max-width: none; max-height: min(840px, 100dvh - 40px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 14px solid transparent; border-image: url("/art/frame-ink-1.webp") 52 / 1 / 3px stretch; background: var(--sheet) url("/art/paper.webp") 0 0 / 320px; color: var(--ink); }
-.role::backdrop { background: rgb(28 37 64 / 0.62); }
+:is(.role, .works-page)::backdrop { background: rgb(28 37 64 / 0.62); }
 .role-page { padding: 18px 26px 30px; }
 .role header { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-bottom: 22px; }
 .role header p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; }
@@ -292,7 +323,7 @@ footer .back { fill: #a9d2ee; }
 .blot.e { left: -120px; bottom: -60px; width: 600px; rotate: -18deg; }
 .blot.f { left: 200px; top: -40px; width: 620px; rotate: 160deg; }
 .blot.g { right: -280px; top: 180px; rotate: 100deg; }
-.band, .after, .stage { overflow-x: clip; }
+.works, .band, .after, .stage { overflow-x: clip; }
 @media (min-width: 1380px) {
   .margin { display: block; position: absolute; left: -170px; top: 430px; width: 125px; height: 375px; background: url("/art/margin-1.webp") center / contain no-repeat; pointer-events: none; }
   .margin.two { left: auto; right: -165px; top: 210px; background-image: url("/art/margin-2.webp"); }
@@ -300,8 +331,9 @@ footer .back { fill: #a9d2ee; }
 }
 @media (max-width: 1160px) { .hero .sun { right: 290px; top: 20px; width: 130px; } .hero .two, .hero .three { display: none; } }
 @media (max-width: 1000px) {
-  .hero .wrap { min-height: 500px; }
-  .photo { width: 250px; }
+  .hero .wrap { min-height: 600px; }
+  .what { max-width: 21em; font-size: 18px; }
+  .photo { --rope: 92px; width: 280px; }
   .hero .one, .hero .sun { display: none; }
   .plane { --drop: 270px; width: 220px; }
   .painter { width: 92px !important; margin-left: 4px; }
@@ -313,15 +345,21 @@ footer .back { fill: #a9d2ee; }
   .card:nth-child(5) .card-text { padding: 20px 22px 22px; }
   .tools { grid-template-columns: 1fr; gap: 32px; min-height: 0; }
 }
+@media (min-width: 761px) and (max-width: 1000px) { .fisher { right: 16px; bottom: calc(100% - 48px); } }
 @media (max-width: 760px) {
   .nav .home { display: none; }
   .nav ul { flex: 1; justify-content: space-between; gap: 8px; }
   .hero .wrap { flex-direction: column; align-items: flex-start; gap: 20px; min-height: 0; padding-top: 16px; }
-  .photo { width: 200px; align-self: center; margin-top: 62px; }
-  .peek { width: 84px !important; }
+  .photo { --rope: 58px; width: 256px; align-self: center; margin-top: 4px; padding-bottom: 84px; }
+  .nail { display: block; position: absolute; left: calc(50% - 9px); top: 0; width: 18px; height: 18px; background: var(--ink); border: 3px solid #8b93a5; border-radius: 48% 52% 55% 45%; }
+  .peek { width: 62px !important; }
   .plane { --drop: 180px; top: 4px; width: 150px; }
-  .painter { position: absolute; left: calc(100% - 74px); top: 66%; width: 78px !important; margin: 0; }
+  .painter { position: absolute; right: -14px; bottom: calc(100% - 8px); width: 72px !important; margin: 0; }
+  .what { margin-top: 22px; }
   .trio { row-gap: 128px; }
+  .works-page { width: calc(100% - 12px); max-height: calc(100dvh - 12px); }
+  .works-page > header { padding: 6px 10px 6px 14px; }
+  .works-list { padding: 0 8px 28px; }
   .puller { width: 88px !important; }
   .night { width: 100%; }
   .about { grid-template-columns: 1fr; }
@@ -343,7 +381,13 @@ footer .back { fill: #a9d2ee; }
 }
 /* Small movements. None of them run when the visitor asks for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .role[open] { animation: page-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  @media (scripting: enabled) {
+    /* Sideways pulls move the picture; up and down still scrolls the page on a phone. */
+    .hang { pointer-events: auto; cursor: grab; touch-action: pan-y; will-change: transform; }
+    .hang .scene { cursor: inherit; touch-action: inherit; }
+    [data-held] .hang, :root:has([data-held]) { cursor: grabbing; }
+  }
+  :is(.role, .works-page)[open] { animation: page-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
   html { scroll-behavior: smooth; interpolate-size: allow-keywords; }
   a, button { transition: color 0.15s, background-color 0.15s; }
   button:active { transform: scale(0.97); }
@@ -351,8 +395,8 @@ footer .back { fill: #a9d2ee; }
   .water .front { animation: drift 24s linear infinite; }
   .water .back { animation: drift 38s linear infinite reverse; }
   .letter { animation: plop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.2s + var(--i) * 0.1s) backwards; }
-  /* components/Plane.tsx flies it in from here. Without scripts it stays parked in the sky. */
-  @media (scripting: enabled) { .plane { left: 0; translate: -400px 0; } }
+  /* components/Plane.tsx shows it only while it flies. Without scripts it stays parked in the sky. */
+  @media (scripting: enabled) { .plane { left: 0; } .plane:not([data-flying]) { visibility: hidden; } }
   .propeller { animation: spin 0.16s steps(2, jump-none) infinite alternate; }
   .cloud { animation: sway 14s ease-in-out infinite; }
   .cloud.two { animation-duration: 19s; animation-direction: reverse; }
@@ -368,14 +412,12 @@ footer .back { fill: #a9d2ee; }
     .card:hover, .row .shot:hover { transform: rotate(-0.6deg); }
     .card:nth-child(even):hover, .row:nth-of-type(even) .shot:hover { transform: rotate(0.6deg); }
     .card:hover img, .row .shot:hover img, .project .shot:hover img { transform: scale(1.025); }
-    .tool-group button:hover, .switch button:hover, .email button:hover, .more-works > summary:hover { rotate: -1.5deg; }
+    .ways a:hover, .tool-group button:hover, .switch button:hover, .email button:hover, .open-works:hover { rotate: -1.5deg; }
   }
   .project:target h3, .row:target h3, .card:target h3 { animation: found 1.8s ease-out 0.4s; }
 
   details::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete; }
   details[open]::details-content { block-size: auto; }
-  .more-works::details-content { transition-duration: 0.6s; }
-  .more-works[data-instant]::details-content { transition: none; }
 
   .history li { animation: settle 0.35s ease-out calc(var(--i) * 0.06s) backwards; }
 

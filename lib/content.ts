@@ -3,7 +3,7 @@ export type Link = { label: string; href: string };
 export type Picture = { src: string; width: number; height: number; alt: string };
 
 /** Figures drawn from real results, in components/Figures.tsx. */
-export type FigureName = "charging" | "headline" | "route";
+export type FigureName = "charging" | "headline" | "route" | "windows";
 
 type Work = {
   id: string;
@@ -20,6 +20,8 @@ export type Project = Work & {
   note: string;
   /** What the data or the tests showed. */
   insight?: string;
+  /** One line worth reading twice, set large on the page. */
+  quote?: string;
 } & ({ picture: Picture; figure?: never } | { figure: FigureName; picture?: never });
 
 /** The page navigation. Each id belongs to a section in app/page.tsx. */
@@ -60,7 +62,8 @@ export const FEATURED: Project[] = [
     about: "A language task: does the headline match the article beneath it? Scored an F1 of 0.921.",
     note: "Top 12, IFEST UNPAD 2026",
     insight: "Most wrong headlines looked right. A single name or place had been swapped, so similar wording alone could not catch them.",
-    learned: "Reading the data closely beat tuning. One rule, at most one true headline per article, helped more than 216 combinations of model settings.",
+    quote: "Reading the data closely beat tuning.",
+    learned: "One rule, at most one true headline per article, helped more than 216 combinations of model settings.",
     skills: ["Text classification", "Error analysis", "XGBoost", "Scikit-learn"],
   },
   {
@@ -72,6 +75,17 @@ export const FEATURED: Project[] = [
     learned: "Splitting work between 4 people, and designing for someone who looks around and moves instead of clicking.",
     skills: ["Team lead", "Unity", "C#", "3D props"],
     links: [{ label: "Code", href: "https://github.com/ikanhiusukamakanikan/ProjekIMK" }],
+  },
+  {
+    id: "nfwm",
+    title: "nfwm",
+    status: "In development",
+    figure: "windows",
+    about: "A tiling window manager for Windows: it arranges open windows so that none of them overlap by accident. Written in Rust and run from a config file.",
+    note: "Rust, Windows API",
+    learned: "Talking directly to Windows, and handling the odd ways real app windows behave.",
+    skills: ["Rust", "Windows API", "Systems programming"],
+    links: [{ label: "Code", href: "https://github.com/hans3I/nfwm" }],
   },
 ];
 
@@ -170,17 +184,6 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     about: "A bot that watches the screen, works out what is happening and decides its next move.",
     learned: "Picking shapes out of a moving screen fast enough to react to them.",
     skills: ["Python", "OpenCV", "Automation"],
-  },
-  {
-    id: "nfwm",
-    kind: "Windows tool",
-    card: "deep",
-    title: "nfwm",
-    status: "In development",
-    about: "A tiling window manager for Windows, written in Rust and run from a config file.",
-    learned: "Talking directly to Windows, and handling the odd ways real app windows behave.",
-    skills: ["Rust", "Windows API", "Systems programming"],
-    links: [{ label: "Code", href: "https://github.com/hans3I/nfwm" }],
   },
   {
     id: "detektif",

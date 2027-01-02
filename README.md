@@ -19,11 +19,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Projects, skills, studies, roles and contact links are in `lib/content.ts`.
 
-- `FEATURED`, `DATA` and `BUILDING` are the three project groups. `FEATURED` holds the three on the page; the others open with "More works". The first two need either a `picture` from `public/projects/`, with its size and a short description, or a `figure` from `components/Figures.tsx`; in `BUILDING` a picture is optional.
-- Each project says what was `learned` and which `skills` it used. `insight` is what the data or tests showed.
+- `FEATURED`, `DATA` and `BUILDING` are the three project groups. `FEATURED` holds the four on the page, each with its own layout in `app/globals.css`; the others open with "More works". The first two need either a `picture` from `public/projects/`, with its size and a short description, or a `figure` from `components/Figures.tsx`; in `BUILDING` a picture is optional.
+- Each project says what was `learned` and which `skills` it used. `insight` is what the data or tests showed, and a `quote` is set large next to the chart.
 - `TOOLBOX` lists the skills, and where each one was used. Links such as `#ev` jump to a project's `id`.
 
-The introduction is `ABOUT`, also in `lib/content.ts`; the headline is in `app/page.tsx`. `TIMELINE` runs from oldest to newest. The card layout in "Things I'm building" follows the order of `BUILDING`: first and fifth are wide, and the last two need no picture.
+The introduction is `ABOUT`, also in `lib/content.ts`; the headline is in `app/page.tsx`. `TIMELINE` runs from oldest to newest. The card layout in "Things I'm building" follows the order of `BUILDING`: the first, fifth and last are wide, and the last needs no picture.
 
 ## Files
 

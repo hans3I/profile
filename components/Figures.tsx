@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { poke } from "@/components/Scene";
-import type { FigureName } from "@/lib/content";
+import type { FigureName, Tests } from "@/lib/content";
 
 /** True once the element has come into view, so a figure draws itself when it is looked at. */
 function useSeen() {
@@ -73,7 +73,53 @@ function Headline() {
         <text x="6" y="192">Less shared wording</text>
         <text x="394" y="192" textAnchor="end">More</text>
       </svg>
-      <figcaption>The two kinds overlap almost completely, so similar wording alone cannot tell them apart.</figcaption>
+      <figcaption>How much wording each headline shares with its article. The two kinds overlap almost completely.</figcaption>
+    </figure>
+  );
+}
+
+/** What was different in 626 pairs of a true and a wrong headline for the same article, counted in words. IFEST 2026 training data. */
+const SWAPPED = [["Names and places", 2946], ["Other words", 237], ["Numbers", 216]] as const;
+const ALL_SWAPPED = SWAPPED.reduce((sum, [, n]) => sum + n, 0);
+
+export function Swaps() {
+  return (
+    <figure className="figure" {...useSeen()}>
+      <svg viewBox="0 0 400 200" role="img" aria-label={`Words that differ between a true and a wrong headline: ${SWAPPED.map(([name, n]) => `${name.toLowerCase()} ${n}`).join(", ")}`}>
+        {SWAPPED.map(([name, n], i) => (
+          <g key={name} className="swap">
+            <rect className="hit" x="0" y={6 + i * 62} width="400" height="58" />
+            <text x="6" y={24 + i * 62} className="strong">{name}</text>
+            <rect className="bar flat" x="6" y={33 + i * 62} width={(n / 2946) * 318} height="20" rx="2" style={{ "--i": i * 6 } as CSSProperties} />
+            <text x={14 + (n / 2946) * 318} y={48 + i * 62}>{n.toLocaleString("en")}</text>
+            <title>{`${name}: ${Math.round((n / ALL_SWAPPED) * 100)}% of the words that changed`}</title>
+          </g>
+        ))}
+      </svg>
+      <figcaption>The words that differ between a true and a wrong headline for the same article, in 626 pairs.</figcaption>
+    </figure>
+  );
+}
+
+/** A few results on one line, so the gap between them is easy to see. */
+export function Scores({ title, from, to, digits, unit = "", rows, note }: Tests) {
+  const at = (v: number) => 8 + ((v - from) / (to - from)) * 318;
+  return (
+    <figure className="scores" {...useSeen()}>
+      <figcaption><strong>{title}</strong></figcaption>
+      <svg viewBox={`0 0 400 ${rows.length * 48 + 2}`} role="img" aria-label={rows.map((r) => `${r.name}: ${r.value.toFixed(digits)}${unit}`).join("; ")}>
+        {rows.map((r, i) => (
+          <g key={r.name} className="score" data-best={r.best || undefined} style={{ "--i": i } as CSSProperties}>
+            <rect className="hit" x="0" y={i * 48} width="400" height="46" />
+            <text x="6" y={15 + i * 48}>{r.name}</text>
+            <path className="track" d={`M8 ${31 + i * 48}H326`} />
+            <path className="reach" d={`M8 ${31 + i * 48}H${at(r.value)}`} />
+            <circle cx={at(r.value)} cy={31 + i * 48} r="7" />
+            <text x="394" y={36 + i * 48} textAnchor="end" className="strong">{r.value.toFixed(digits)}{unit}</text>
+          </g>
+        ))}
+      </svg>
+      <p className="quiet">{note}</p>
     </figure>
   );
 }

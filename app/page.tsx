@@ -2,8 +2,9 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import Crew from "@/components/Crew";
 import Doodle from "@/components/Doodle";
-import { Email, JakartaTime } from "@/components/Ending";
-import Figure from "@/components/Figures";
+import { Email, JakartaTime, ToTop } from "@/components/Ending";
+import Figure, { Scores, Swaps } from "@/components/Figures";
+import Lively from "@/components/Lively";
 import MoreWorks from "@/components/MoreWorks";
 import Nav from "@/components/Nav";
 import Numbers from "@/components/Numbers";
@@ -13,8 +14,9 @@ import Role from "@/components/Role";
 import Scene from "@/components/Scene";
 import Scrawl from "@/components/Scrawl";
 import Toolbox from "@/components/Toolbox";
-import { ABOUT, BUILDING, DATA, EMAIL, FEATURED, INTRO, SOCIALS, TIMELINE, type Link, type Project } from "@/lib/content";
+import { ABOUT, BUILDING, DATA, EMAIL, FEATURED, INTRO, SECTIONS, SOCIALS, TIMELINE, type Link, type Picture, type Project } from "@/lib/content";
 import type { DoodleName } from "@/lib/doodles";
+import { DRAWN } from "@/lib/drawn";
 import { noise } from "@/lib/stick";
 
 /* One sine wave, twice across, so the water can drift without a seam. lib/crew.js stands on the same curve.
@@ -41,11 +43,6 @@ function Water() {
   );
 }
 
-/** A puddle of watercolour that dried behind the page. */
-function Blot({ n, className }: { n: number; className: string }) {
-  return <span className={`blot ${className}`} aria-hidden="true" style={{ backgroundImage: `url(/art/blot-${n}.webp)` }} />;
-}
-
 /** A star drawn in one stroke, like the ones in the sketch this page came from. */
 function Star() {
   return (
@@ -54,23 +51,6 @@ function Star() {
     </svg>
   );
 }
-
-/** Each project's icon and crayon, and the stick figure that acts it out. */
-const DRAWN: Record<string, { icon: DoodleName; color: string; scene?: string }> = {
-  traffic: { icon: "car", color: "red", scene: "traffic" },
-  headline: { icon: "news", color: "purple", scene: "reader" },
-  forest: { icon: "tree-pine", color: "green", scene: "gardener" },
-  ev: { icon: "bolt", color: "yellow", scene: "charger" },
-  birds: { icon: "bird", color: "blue", scene: "listener" },
-  delivery: { icon: "map", color: "orange", scene: "courier" },
-  fishing: { icon: "fish", color: "blue" },
-  pangan: { icon: "corn", color: "yellow" },
-  nutrition: { icon: "cupcake", color: "red" },
-  comments: { icon: "chat", color: "green" },
-  pixelfish: { icon: "gamepad", color: "purple" },
-  nfwm: { icon: "layout-grid", color: "blue", scene: "tidier" },
-  detektif: { icon: "search", color: "orange" },
-};
 
 /** WILD painted by hand, with a painter still at work. */
 function Wild() {
@@ -82,9 +62,37 @@ function Wild() {
   );
 }
 
+/** Stars in the footer: how far across in percent, how far down, and their size in pixels. */
+const STARS = [[33, 2, 17], [37.5, 96, 13], [35, 250, 15], [46, 228, 21], [57, 176, 14], [61, 288, 18], [60, 16, 16], [52, 372, 15], [70, 396, 20], [90, 380, 14]];
+const SOCIAL_ICONS: Record<string, { icon: DoodleName; color: string }> = {
+  CV: { icon: "cv", color: "yellow" },
+  GitHub: { icon: "github", color: "purple" },
+  Instagram: { icon: "instagram", color: "red" },
+};
+const LINKEDIN = SOCIALS.find(({ label }) => label === "LinkedIn")!.href;
+/** What is being built at the moment, going by each project's own status. */
+const MAKING = [...FEATURED, ...BUILDING].filter((p) => p.status.startsWith("In development"));
+
 /** A heading gone over with a crayon. */
 function Mark({ color = "yellow", children }: { color?: string; children: string }) {
   return <span className="mark" style={{ "--swash": `url(/art/swash-${color}.webp)` } as CSSProperties}><Scrawl seed={children.length}>{children}</Scrawl></span>;
+}
+
+/** The start of a section: its name, large and in the middle, in front of that section's own light. */
+function Title({ light, children, lead }: { light: string; children: string; lead: string }) {
+  return (
+    <div className={`title ${light}`}>
+      <h2><Scrawl seed={children.length} by={0.8}>{children}</Scrawl></h2>
+      <p className="lead">{lead}</p>
+    </div>
+  );
+}
+
+/** How finished a project is, on a crayon mark of its own colour. */
+function Stage({ children }: { children: string }) {
+  const [, stage, rest] = children.match(/^([^,:]+)[,:]? ?(.*)$/) ?? ["", children, ""];
+  const color = stage.startsWith("In development") ? "orange" : stage.startsWith("Finished") ? "green" : "blue";
+  return <p className="state"><span className="kind" style={{ "--swash": `url(/art/swash-${color}.webp)` } as CSSProperties}>{stage}</span>{rest && ` ${rest[0].toUpperCase()}${rest.slice(1)}`}</p>;
 }
 
 /** What a project taught me stays folded until someone asks for it. */
@@ -101,70 +109,91 @@ function More({ title, insight, learned, skills }: { title: string; insight?: st
   );
 }
 
-/** Links to the code or a demo, and how finished the project is. */
-function Links({ title, links, status }: { title: string; links?: Link[]; status?: string }) {
-  if (!links && !status) return null;
-  return (
-    <p className="links">
-      {links?.map(({ label, href }) => (
-        <a key={href} href={href} aria-label={`${label}: ${title}`}>{label}</a>
-      ))}
-      {status && <span className="status">{status}</span>}
-    </p>
-  );
+/** Links to the code or a demo. */
+function Links({ title, links }: { title: string; links?: Link[] }) {
+  if (!links) return null;
+  return <p className="links">{links.map(({ label, href }) => <a key={href} href={href} aria-label={`${label}: ${title}`}>{label}</a>)}</p>;
 }
 
-/** The four main projects. Each has a layout of its own in globals.css, and its main finding in plain sight. */
+const accent = (id: string) => ({ "--accent": `var(--${DRAWN[id].color})` }) as CSSProperties;
+
+function Shot({ picture, sizes }: { picture: Picture; sizes: string }) {
+  return <a className="shot" href={picture.src} aria-label={`Full picture: ${picture.alt}`}><Image {...picture} alt="" sizes={sizes} /></a>;
+}
+
+/** The three main projects. Each has a layout of its own: a wide screen, a newspaper page and a storyboard. */
 function Feature({ project: p }: { project: Project }) {
   const { icon, color, scene } = DRAWN[p.id];
   const actor = scene && <Scene name={scene} className={`on-top ${scene}`} />;
-  const media = p.figure ? <div className="media">{p.id === "headline" && actor}<Figure name={p.figure} /></div> : (
-    <a className="shot" href={p.picture.src} aria-label={`Full picture: ${p.picture.alt}`}>
-      <Image {...p.picture} alt="" sizes={p.id === "traffic" ? "(max-width: 760px) 620px, 1060px" : "(max-width: 760px) 92vw, 500px"} />
-    </a>
+  const head = (
+    <div>
+      <h3><Doodle name={icon} color={color} />{p.title}</h3>
+      <p className="quiet">{p.note}</p>
+      <Stage>{p.status}</Stage>
+      <p className="says"><Numbers>{p.about}</Numbers></p>
+    </div>
   );
-  // A project with a quote opens its findings with it, so the chart's message goes below the fold.
-  const found = p.quote ? p.learned : p.insight ?? p.learned;
-  return (
-    <article id={p.id} className={`project ${p.id}`}>
-      {p.id !== "headline" && actor}
-      {p.id !== "nfwm" && media}
-      <div className="work-text">
+  if (p.quote) return (
+    <article id={p.id} className={`project ${p.id}`} style={accent(p.id)}>
+      {actor}
+      <p className="quote">{p.quote}</p>
+      <div className="columns">
+        {head}
         <div>
-          <h3><Doodle name={icon} color={color} />{p.title}</h3>
-          <p className="quiet">{p.note}</p>
-          <p><Numbers>{p.about}</Numbers></p>
-        </div>
-        <div>
-          {p.quote ? <p className="quote">{p.quote}</p> : <p className="finding"><strong>{p.insight ? "What I found" : "What I learned"}</strong></p>}
-          <p className="found"><Numbers>{found}</Numbers></p>
-          <More title={p.title} insight={p.quote ? p.insight : undefined} learned={!p.quote && p.insight ? p.learned : undefined} skills={p.skills} />
-          <Links title={p.title} links={p.links} status={p.status} />
+          <p className="finding"><strong>What I found</strong></p>
+          <p className="found"><Numbers>{p.insight ?? ""}</Numbers></p>
+          <p className="found"><Numbers>{p.learned}</Numbers></p>
+          <More title={p.title} skills={p.skills} />
+          <Links title={p.title} links={p.links} />
         </div>
       </div>
-      {p.id === "nfwm" && media}
+      <div className="charts"><Swaps />{p.figure && <Figure name={p.figure} />}</div>
+    </article>
+  );
+  const pictures = p.figure ? <Figure name={p.figure} /> : p.strip ? (
+    <div className="strip">{[p.picture, ...p.strip].map((picture) => <Shot key={picture.src} picture={picture} sizes="(max-width: 760px) 92vw, 600px" />)}<p className="quiet">Our storyboard: scan the trees, cut down the sick ones, plant new ones and put out fires.</p></div>
+  ) : <Shot picture={p.picture} sizes="(max-width: 760px) 620px, 1060px" />;
+  return (
+    <article id={p.id} className={`project ${p.id}`} style={accent(p.id)}>
+      {actor}
+      {pictures}
+      <div className="work-text">
+        {head}
+        <div>
+          <p className="finding"><strong>{p.insight ? "What I found" : "What I learned"}</strong></p>
+          <p className="found"><Numbers>{p.insight ?? p.learned}</Numbers></p>
+          <More title={p.title} learned={p.insight ? p.learned : undefined} skills={p.skills} />
+          <Links title={p.title} links={p.links} />
+        </div>
+      </div>
     </article>
   );
 }
 
-function Work({ project: p }: { project: Project }) {
+/** A data project as a small report: the score, the main chart, and how the result held up. */
+function Report({ project: p }: { project: Project }) {
   const { icon, color, scene } = DRAWN[p.id];
   return (
-    <article id={p.id} className="row">
-      <div className="media">
+    <article id={p.id} className="row" style={accent(p.id)}>
       {scene && <Scene name={scene} className={`on-top ${scene}`} />}
-      {p.figure ? <Figure name={p.figure} /> : (
-        <a className="shot" href={p.picture.src} aria-label={`Full picture: ${p.picture.alt}`}>
-          <Image {...p.picture} alt="" sizes="(max-width: 760px) 92vw, 500px" />
-        </a>
-      )}
-      </div>
+      <header>
+        <div>
+          <h3><Doodle name={icon} color={color} />{p.title}</h3>
+          <p className="quiet">{p.note}</p>
+          <Stage>{p.status}</Stage>
+        </div>
+        {p.score && <p className="result"><strong>{p.score.value}</strong> <span>{p.score.label}</span></p>}
+      </header>
+      <div className="media">{p.figure ? <Figure name={p.figure} /> : <Shot picture={p.picture} sizes="(max-width: 760px) 92vw, 520px" />}</div>
+      {p.tests && <Scores {...p.tests} />}
       <div className="work-text">
-        <h3><Doodle name={icon} color={color} />{p.title}</h3>
-        <p className="quiet">{p.note}</p>
         <p><Numbers>{p.about}</Numbers></p>
-        <More title={p.title} insight={p.insight} learned={p.learned} skills={p.skills} />
-        <Links title={p.title} links={p.links} status={p.status} />
+        <div>
+          <p className="finding"><strong>What I found</strong></p>
+          <p className="found"><Numbers>{p.insight ?? ""}</Numbers></p>
+          <More title={p.title} learned={p.learned} skills={p.skills} />
+          <Links title={p.title} links={p.links} />
+        </div>
       </div>
     </article>
   );
@@ -174,6 +203,7 @@ export default function Home() {
   return (
     <>
       <Nav />
+      <Lively />
       <svg className="defs" aria-hidden="true">
         {["red", "orange", "blue"].map((color) => (
           <pattern key={color} id={`hatch-${color}`} width="230" height="230" patternUnits="userSpaceOnUse">
@@ -184,6 +214,11 @@ export default function Home() {
         <pattern id="paper" width="320" height="320" patternUnits="userSpaceOnUse">
           <rect width="320" height="320" fill="var(--paper)" /><image href="/art/paper.webp" width="320" height="320" />
         </pattern>
+        {["noon", "sunset", "dusk"].map((light) => (
+          <pattern key={light} id={`sheet-${light}`} width="720" height="720" patternUnits="userSpaceOnUse">
+            <rect width="720" height="720" fill={`var(--${light})`} /><image href={`/art/sheet-${light}.webp`} width="720" height="720" />
+          </pattern>
+        ))}
         {[3, 8, 14].map((seed, i) => (
           <filter key={seed} id={`boil-${i}`} x="-10%" y="-10%" width="120%" height="120%">
             <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed={seed} />
@@ -213,17 +248,15 @@ export default function Home() {
 
           <div className="works">
           <section className="wrap" id="projects">
-            <Blot n={2} className="c" /><Blot n={3} className="d" /><Blot n={4} className="e" /><span className="margin right two" aria-hidden="true" />
-            <h2><Star /><Mark>Projects</Mark></h2>
-            <p className="lead">One watches roads, one reads the news, one grows a forest and one tidies windows.</p>
+            <Title light="noon" lead="One watches roads, one reads the news and one grows a forest.">Projects</Title>
             <div className="features">
               {FEATURED.map((p) => <Feature key={p.id} project={p} />)}
             </div>
-            <MoreWorks>
+            <MoreWorks count={DATA.length + BUILDING.length}>
               <div id="data">
                 <h2><Mark color="green">Data & intelligence</Mark></h2>
                 <p className="lead">Two competitions and a course project, and what the numbers taught me.</p>
-                {DATA.map((p) => <Work key={p.id} project={p} />)}
+                {DATA.map((p) => <Report key={p.id} project={p} />)}
               </div>
               <div id="building">
                 <h2><Mark color="orange">Things I’m building</Mark></h2>
@@ -232,14 +265,16 @@ export default function Home() {
                 <Scene name="fisher" className="fisher" />
                 <ul className="cards">
                   {BUILDING.map((m) => (
-                    <li key={m.id} id={m.id} className="card">
+                    <li key={m.id} id={m.id} className={m.figure ? "card wide" : "card"} style={accent(m.id)}>
+                      {m.figure && <div className="media"><Scene name={DRAWN[m.id].scene!} className="on-top" /><Figure name={m.figure} /></div>}
                       {m.picture && <Image {...m.picture} alt={m.picture.alt} sizes="(max-width: 760px) 92vw, 520px" />}
                       <div className="card-text">
                         <p className="quiet">{m.kind}</p>
                         <h3><Doodle name={DRAWN[m.id].icon} color={DRAWN[m.id].color} />{m.title}</h3>
+                        <Stage>{m.status}</Stage>
                         <p><Numbers>{m.about}</Numbers></p>
                         <More title={m.title} learned={m.learned} skills={m.skills} />
-                        <Links title={m.title} links={m.links} status={m.status} />
+                        <Links title={m.title} links={m.links} />
                       </div>
                     </li>
                   ))}
@@ -252,28 +287,35 @@ export default function Home() {
 
           <div className="band">
             <Water />
-          <section className="wrap about" id="about">
-            <Blot n={1} className="a" /><Blot n={5} className="b" /><span className="margin left" aria-hidden="true" />
+          <section className="wrap" id="about">
+            <Title light="sunset" lead="What I study, what I have led, and where I have worked.">About me</Title>
+            <div className="about">
             <div className="me">
-              <h2><Mark>About me</Mark></h2>
               {ABOUT.map((p) => <p key={p}><Numbers>{p}</Numbers></p>)}
               <p className="links">
                 {SOCIALS.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
               </p>
             </div>
             <div>
-              <h2><Mark color="blue">Studies and roles</Mark></h2>
-              <ol className="time">
-                {TIMELINE.map((t) => (
-                  <li key={t.where}>
-                    <p className="quiet">{t.when}</p>
-                    <h3>{t.where}</h3>
-                    <p><Numbers>{t.what}</Numbers></p>
-                    {t.more?.map((m) => <p key={m} className="quiet">{m}</p>)}
-                    {t.role && <Role name={t.where} when={t.when} role={t.role} />}
-                  </li>
+              <div className="time">
+                {TIMELINE.map((part) => (
+                  <section key={part.title} aria-label={part.title} style={{ "--dot": `url(/art/patch-${part.color}.webp)` } as CSSProperties}>
+                    <h3><Mark color={part.color}>{part.title}</Mark></h3>
+                    <ol>
+                      {part.entries.map((t) => (
+                        <li key={t.where}>
+                          <p className="quiet">{t.when}</p>
+                          <h4>{t.where}</h4>
+                          <p><Numbers>{t.what}</Numbers></p>
+                          {t.more?.map((m) => <p key={m} className="quiet">{m}</p>)}
+                          {t.role && <Role name={t.where} when={t.when} role={t.role} />}
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
                 ))}
-              </ol>
+              </div>
+            </div>
             </div>
           </section>
           </div>
@@ -283,9 +325,7 @@ export default function Home() {
         <div className="after">
           <Water />
           <section className="wrap" id="toolbox">
-            <Blot n={5} className="f" /><Blot n={1} className="g" /><span className="margin left three" aria-hidden="true" />
-            <h2><Star /><Mark color="purple">Technical toolbox</Mark></h2>
-            <p className="lead">Pick a skill to see where it comes from.</p>
+            <Title light="dusk" lead="Every skill shows the projects and results behind it.">Technical toolbox</Title>
             <Toolbox />
           </section>
         </div>
@@ -295,19 +335,46 @@ export default function Home() {
         <Water />
         <div className="ending">
           <div className="wrap">
-            <div>
-            <h2><Scrawl seed={6}>Tell me a small idea</Scrawl></h2>
-            <JakartaTime />
-            <Email address={EMAIL} />
-            <p className="links">
-              {SOCIALS.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
-              <a href="#hero">Back to the top</a>
-            </p>
+            <Title light="night" lead="A project, a competition team or a question: I would like to hear it.">Tell me a small idea</Title>
+            <div className="reach">
+              <a className="write" href={LINKEDIN}><Doodle name="linkedin" color="blue" />Message me on LinkedIn</a>
+              <Email address={EMAIL} />
             </div>
-            <div className="night">
+          </div>
+          <div className="wrap foot">
+            <div className="stars" aria-hidden="true">{STARS.map(([x, y, size], i) => <span key={i} style={{ left: `${x}%`, "--y": `${y}px`, fontSize: size, "--i": i } as CSSProperties}><Star /></span>)}</div>
+            <div className="hello">
+              <p className="plate"><Scrawl seed={12} by={0.7}>Hansel Stevan Boike</Scrawl></p>
+              <p>{INTRO}</p>
+              <ul className="socials">
+                {SOCIALS.filter(({ href }) => href !== LINKEDIN).map(({ label, href }) => (
+                  <li key={href}><a href={href}><Doodle name={SOCIAL_ICONS[label].icon} color={SOCIAL_ICONS[label].color} />{label}</a></li>
+                ))}
+              </ul>
+            </div>
+            <nav className="ways-around" aria-labelledby="ways-around">
+              <h3 id="ways-around"><Mark color="orange">On this page</Mark></h3>
+              <ul>
+                {SECTIONS.filter(({ id }) => id !== "contact").map(({ id, label }, i) => (
+                  <li key={id}><a href={`#${id}`} style={{ "--swash": `url(/art/swash-${["red", "green", "purple"][i]}.webp)` } as CSSProperties}>{label}</a></li>
+                ))}
+              </ul>
+            </nav>
+            <div className="now">
+              <Scene name="moon" className="moon" />
+              <h3><Mark color="green">Right now</Mark></h3>
+              <dl className="note">
+                <div><dt>Where</dt><dd><JakartaTime /></dd></div>
+                <div><dt>Studying</dt><dd>Informatics at Universitas Padjadjaran</dd></div>
+                <div><dt>Building</dt><dd>{MAKING.map(({ id, title }, i) => <span key={id}>{i > 0 && " and "}<a href={`#${id}`}>{title}</a></span>)}</dd></div>
+              </dl>
+            </div>
+            <div className="ground">
               <Scene name="sender" />
               <Scene name="desk" />
+              <ToTop />
             </div>
+            <p className="sign">© {new Date().getFullYear()} Hansel Stevan Boike</p>
           </div>
         </div>
       </footer>

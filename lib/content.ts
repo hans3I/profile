@@ -2,6 +2,9 @@ export type Link = { label: string; href: string };
 
 export type Picture = { src: string; width: number; height: number; alt: string };
 
+/** Figures drawn from real results, in components/Figures.tsx. */
+export type FigureName = "charging" | "headline" | "route";
+
 type Work = {
   id: string;
   title: string;
@@ -12,20 +15,22 @@ type Work = {
 };
 
 export type Project = Work & {
-  color: "mist" | "sky";
   note: string;
   /** What the data or the tests showed. */
   insight?: string;
-  picture: Picture;
-};
+} & ({ picture: Picture; figure?: never } | { figure: FigureName; picture?: never });
 
 /** The page navigation. Each id belongs to a section in app/page.tsx. */
 export const SECTIONS = [
-  { id: "featured", label: "Featured" },
-  { id: "data", label: "Data" },
-  { id: "building", label: "Building" },
   { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "toolbox", label: "Toolbox" },
   { id: "contact", label: "Contact" },
+];
+
+export const ABOUT = [
+  "I study Informatics Engineering at Universitas Padjadjaran. I train models on images, text, sound and numbers that change over time, and I build the apps, games and tools around them.",
+  "I have entered six data competitions. My best results so far are top 12 at IFEST UNPAD and top 13 at ISFEST, both in 2026. I have also led a team of four on a VR project and run academic and career programs for students.",
 ];
 
 export const FEATURED: Project[] = [
@@ -33,7 +38,6 @@ export const FEATURED: Project[] = [
     id: "traffic",
     title: "Traffic Light AI",
     picture: { src: "/projects/traffic-light-ai.webp", width: 1600, height: 918, alt: "The dashboard showing two roads, with boxes around each vehicle found and the counts below" },
-    color: "mist",
     about: "A web simulation that counts vehicles in road photos and gives the busiest lane the green light first.",
     note: "YOLOv8, FastAPI, Next.js",
     insight: "Giving the busiest lane priority moved only a little more traffic than a fixed timer, and shared the green light less evenly.",
@@ -46,8 +50,7 @@ export const FEATURED: Project[] = [
   {
     id: "headline",
     title: "Headline check",
-    picture: { src: "/projects/headline-check.webp", width: 1600, height: 939, alt: "Chart from the report: matching headlines share slightly more wording with their article than mismatched ones" },
-    color: "sky",
+    figure: "headline",
     about: "A language task: does the headline match the article beneath it? Scored an F1 of 0.921.",
     note: "Top 12, IFEST UNPAD 2026",
     insight: "Most wrong headlines looked right. A single name or place had been swapped, so similar wording alone could not catch them.",
@@ -58,7 +61,6 @@ export const FEATURED: Project[] = [
     id: "forest",
     title: "Forest Guardian",
     picture: { src: "/projects/forest-guardian.webp", width: 1024, height: 572, alt: "Storyboard sketch: the player chops down a sick tree in the forest" },
-    color: "mist",
     about: "A virtual forest to look after: scan for sick trees, replant, put out fires. I led the team of four, modelled early props, built a first live status display and kept the report current.",
     note: "Unity VR for Meta Quest, course project",
     learned: "Splitting work between 4 people, and designing for someone who looks around and moves instead of clicking.",
@@ -71,8 +73,7 @@ export const DATA: Project[] = [
   {
     id: "ev",
     title: "EV demand",
-    picture: { src: "/projects/ev-demand.webp", width: 1600, height: 920, alt: "Chart of average charging use by hour, highest around midday and early evening" },
-    color: "sky",
+    figure: "charging",
     about: "Forecasting how much charging electric vehicles will need. Scored an RMSE of 0.068.",
     note: "Top 13, ISFEST 2026",
     insight: "A station’s own routine, by hour and by weekday or weekend, says the most about how busy it will be.",
@@ -83,7 +84,6 @@ export const DATA: Project[] = [
     id: "birds",
     title: "Bird calls",
     picture: { src: "/projects/bird-calls.webp", width: 1437, height: 938, alt: "Spectrograms of six recordings from three kinds of bird" },
-    color: "mist",
     about: "Telling birds apart by sound, and spotting calls that match none of the known ones. Scored an F1 of 0.591.",
     note: "Top 32, NPC DSC 2026",
     insight: "Tested on random clips, a model scored 0.97. Tested on recordings it had never heard, the same model scored 0.91.",
@@ -93,9 +93,8 @@ export const DATA: Project[] = [
   {
     id: "delivery",
     title: "Last mile",
-    picture: { src: "/projects/last-mile.webp", width: 1600, height: 971, alt: "Chart comparing costs: the quick method is far cheaper than the exact one in both fuel price scenarios" },
-    color: "sky",
-    about: "Plans a courier’s route to 13 customers two ways, quick or exact, and compares what each one costs. I wrote the quick method and the data loader.",
+    figure: "route",
+    about: "Plans a courier’s route through 13 stops two ways, quick or exact, and compares what each one costs. I wrote the quick method and the data loader.",
     note: "Python, team of 5",
     insight: "The exact route is 125 km and takes seconds to find. The quick one is 144 km and takes a fraction of a millisecond.",
     learned: "The shortest route is not always the cheapest. With the server costs we assumed, the quick method won even when fuel cost 4 times as much.",
@@ -117,16 +116,6 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     skills: ["Luau", "Game design", "World building"],
   },
   {
-    id: "nfwm",
-    kind: "Windows tool",
-    card: "deep",
-    title: "nfwm",
-    about: "In development. A tiling window manager for Windows, written in Rust and run from a config file.",
-    learned: "Talking directly to Windows, and handling the odd ways real app windows behave.",
-    skills: ["Rust", "Windows API", "Systems programming"],
-    links: [{ label: "Code", href: "https://github.com/hans3I/nfwm" }],
-  },
-  {
     id: "pangan",
     kind: "Web app",
     card: "mist",
@@ -135,15 +124,6 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     about: "Prototype. Plans meals and a shopping list around a budget and what is already in the kitchen.",
     learned: "Turning a budget and a pantry into a plan that a computer can solve.",
     skills: ["React", "TypeScript", "FastAPI", "SQL", "Optimisation"],
-  },
-  {
-    id: "detektif",
-    kind: "Web app",
-    card: "mist",
-    title: "Detektif Kemasan",
-    about: "Prototype for AIC 2026. Reads customer complaints and ranks where in the supply chain the problem probably began.",
-    learned: "Ranking likely causes without claiming proof.",
-    skills: ["Next.js", "TypeScript", "PostgreSQL", "Docker"],
   },
   {
     id: "nutrition",
@@ -160,6 +140,17 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     ],
   },
   {
+    id: "comments",
+    kind: "Data dashboard",
+    card: "deep",
+    title: "Talking about AI",
+    picture: { src: "/projects/talking-about-ai.webp", width: 1200, height: 750, alt: "A dashboard chart of comments per month from 2023 to 2026" },
+    about: "Team of 3. Measures how people in Indonesia feel about AI at work and in education, from online comments.",
+    learned: "Comparing opinions fairly means matching dates and language first.",
+    skills: ["Sentiment analysis", "Scikit-learn", "Dashboards"],
+    links: [{ label: "Code", href: "https://github.com/hans3I/telematika-topik3" }],
+  },
+  {
     id: "pixelfish",
     kind: "Game bot",
     card: "sky",
@@ -170,15 +161,23 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     skills: ["Python", "OpenCV", "Automation"],
   },
   {
-    id: "comments",
-    kind: "Data dashboard",
+    id: "nfwm",
+    kind: "Windows tool",
     card: "deep",
-    title: "Talking about AI",
-    picture: { src: "/projects/talking-about-ai.webp", width: 1200, height: 750, alt: "A dashboard chart of comments per month from 2023 to 2026" },
-    about: "Team of 3. Measures how people in Indonesia feel about AI at work and in education, from online comments.",
-    learned: "Comparing opinions fairly means matching dates and language first.",
-    skills: ["Sentiment analysis", "Scikit-learn", "Dashboards"],
-    links: [{ label: "Code", href: "https://github.com/hans3I/telematika-topik3" }],
+    title: "nfwm",
+    about: "In development. A tiling window manager for Windows, written in Rust and run from a config file.",
+    learned: "Talking directly to Windows, and handling the odd ways real app windows behave.",
+    skills: ["Rust", "Windows API", "Systems programming"],
+    links: [{ label: "Code", href: "https://github.com/hans3I/nfwm" }],
+  },
+  {
+    id: "detektif",
+    kind: "Web app",
+    card: "mist",
+    title: "Detektif Kemasan",
+    about: "Prototype for AIC 2026. Reads customer complaints and ranks where in the supply chain the problem probably began.",
+    learned: "Ranking likely causes without claiming proof.",
+    skills: ["Next.js", "TypeScript", "PostgreSQL", "Docker"],
   },
 ];
 
@@ -235,7 +234,7 @@ export const TOOLBOX: { title: string; skills: { name: string; used: Use[] }[] }
       ] },
       { name: "JavaScript", used: [
         { where: "Nutrition calculator", kind: "Project", how: "All the calculations, right in the browser.", href: "#nutrition" },
-        { where: "This portfolio", kind: "Project", how: "The waves and lettering on this page.", href: "https://github.com/hans3I/profile" },
+        { where: "This portfolio", kind: "Project", how: "The menu and the skill picker on this page.", href: "https://github.com/hans3I/profile" },
       ] },
       { name: "C#", used: [
         { where: "Forest Guardian", kind: "Course project", how: "Unity scripts, including a first live status display.", href: "#forest" },
@@ -277,20 +276,52 @@ export const TOOLBOX: { title: string; skills: { name: string; used: Use[] }[] }
   },
 ];
 
-export const TIMELINE: { when: string; where: string; what: string; more?: string[] }[] = [
+/** One page about a role. Put photos in public/roles and list them in `photos` (up to three, the first one large);
+    until then an animated drawing takes their place. */
+export type Role = {
+  badge: string; color: "red" | "orange" | "yellow" | "green" | "blue" | "purple"; kind: string; title: string;
+  did: string[]; learned?: string; scene: string; photos?: { src: string; alt: string }[];
+};
+
+export const TIMELINE: { when: string; where: string; what: string; more?: string[]; role?: Role }[] = [
   { when: "2021 to 2024", where: "SMAK 4 Penabur Jakarta", what: "Science track", more: [
     "Informatics & Technology Science Club: C++, algorithms, data visualisation, web programming, microcontrollers and sensors",
     // The word joiner keeps OSN-K on one line.
     "Trained for contests, from the PENABUR selection to the OSN-\u2060K Informatics stage",
   ] },
   { when: "2024 to now", where: "Universitas Padjadjaran", what: "Bachelor’s in Informatics Engineering, GPA 3.59/4.00" },
-  { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students" },
-  { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants" },
-  { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association" },
-  { when: "November to December 2026", where: "Yayasan Wiyata Bakti Cendekia", what: "Requirements and UX intern on a digital clinic, in a team of 15 students", more: [
-    "Worked on the web admin side of a telemedicine service with apps for patients and health workers",
-    "Takeaway: settle the first phase early, and check that the prototype and the database agree before coding",
-  ] },
+  { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students", role: {
+    badge: "BEM", color: "orange", kind: "Student organisation", scene: "planner",
+    title: "Person in charge, academic and career development",
+    did: [
+      "Coordinated academic and career development programs for students",
+      "Managed how the programs were carried out",
+      "Managed the team behind them",
+    ],
+  } },
+  { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants", role: {
+    badge: "AKAR", color: "green", kind: "Event", scene: "mentor",
+    title: "Liaison officer and mentor",
+    did: [
+      "Supported the coordination of participants",
+      "Helped keep communication with participants going",
+      "Supported the mentoring activities",
+    ],
+  } },
+  { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association", role: {
+    badge: "HIMA", color: "blue", kind: "Student organisation", scene: "lab",
+    title: "Scientific affairs staff",
+    did: ["Contributed to scientific and academic initiatives within HIMATIF, the informatics student association at Universitas Padjadjaran"],
+  } },
+  { when: "November to December 2026", where: "Yayasan Wiyata Bakti Cendekia", what: "Requirements and UX intern on a digital clinic, in a team of 15 students", role: {
+    badge: "WBC", color: "purple", kind: "Internship", scene: "clinic",
+    title: "Requirements and UX intern, digital clinic project",
+    did: [
+      "Worked on requirements and UX in the web admin squad of a telemedicine service, which has separate apps for patients and health workers",
+      "As a team of 15 students, we turned the foundation’s needs into requirements, prototypes and a database design, then coded and tested the first phase",
+    ],
+    learned: "Settle the first phase early, and check the prototype against the database before coding. That is how gaps such as missing payment statuses show up in time.",
+  } },
 ];
 
 export const EMAIL = "hanselstevb6@gmail.com";

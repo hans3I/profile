@@ -296,7 +296,7 @@ export const TOOLBOX: { title: string; skills: { name: string; used: Use[] }[] }
     until then an animated drawing takes their place. */
 export type Role = {
   badge: string; color: "red" | "orange" | "yellow" | "green" | "blue" | "purple"; kind: string; title: string;
-  did: string[]; learned?: string; scene: string; photos?: { src: string; alt: string }[];
+  did: string[]; learned?: string; scene: string; photos?: Picture[];
 };
 
 export const TIMELINE: { when: string; where: string; what: string; more?: string[]; role?: Role }[] = [
@@ -308,6 +308,10 @@ export const TIMELINE: { when: string; where: string; what: string; more?: strin
   { when: "2024 to now", where: "Universitas Padjadjaran", what: "Bachelor’s in Informatics Engineering, GPA 3.59/4.00" },
   { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students", role: {
     badge: "BEM", color: "orange", kind: "Student organisation", scene: "planner",
+    photos: [
+      { src: "/roles/bem-1.webp", width: 771, height: 785, alt: "Four BEM Kema FMIPA members in their association jackets, one standing behind the other three" },
+      { src: "/roles/bem-2.webp", width: 771, height: 785, alt: "A larger group of BEM Kema FMIPA members posing together in a studio" },
+    ],
     title: "Person in charge, academic and career development",
     did: [
       "Coordinated academic and career development programs for students",
@@ -317,6 +321,11 @@ export const TIMELINE: { when: string; where: string; what: string; more?: strin
   } },
   { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants", role: {
     badge: "AKAR", color: "green", kind: "Event", scene: "mentor",
+    photos: [
+      { src: "/roles/akar-1.webp", width: 1200, height: 900, alt: "The AKAR 2025 team pointing ahead in front of a screen that reads Seminar Akselerasi Karir" },
+      { src: "/roles/akar-2.webp", width: 1000, height: 704, alt: "The same team with their arms around each other" },
+      { src: "/roles/akar-3.webp", width: 700, height: 493, alt: "An online AKAR 2025 mentoring session with three people" },
+    ],
     title: "Liaison officer and mentor",
     did: [
       "Supported the coordination of participants",
@@ -326,11 +335,20 @@ export const TIMELINE: { when: string; where: string; what: string; more?: strin
   } },
   { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association", role: {
     badge: "HIMA", color: "blue", kind: "Student organisation", scene: "lab",
+    photos: [
+      { src: "/roles/himatif-1.webp", width: 1200, height: 900, alt: "Eight HIMATIF members around a cafe table with a box of doughnuts" },
+      { src: "/roles/himatif-2.webp", width: 1126, height: 845, alt: "Nine HIMATIF members around a wooden table in the evening" },
+    ],
     title: "Scientific affairs staff",
     did: ["Contributed to scientific and academic initiatives within HIMATIF, the informatics student association at Universitas Padjadjaran"],
   } },
   { when: "November to December 2026", where: "Yayasan Wiyata Bakti Cendekia", what: "Requirements and UX intern on a digital clinic, in a team of 15 students", role: {
     badge: "WBC", color: "purple", kind: "Internship", scene: "clinic",
+    photos: [
+      { src: "/roles/yayasan-1.webp", width: 1040, height: 780, alt: "The internship group standing and kneeling together in an office" },
+      { src: "/roles/yayasan-2.webp", width: 1000, height: 704, alt: "The team around a meeting table full of laptops" },
+      { src: "/roles/yayasan-3.webp", width: 1000, height: 704, alt: "A selfie of the team at work, with notes on the whiteboard behind them" },
+    ],
     title: "Requirements and UX intern, digital clinic project",
     did: [
       "Worked on requirements and UX in the web admin squad of a telemedicine service, which has separate apps for patients and health workers",

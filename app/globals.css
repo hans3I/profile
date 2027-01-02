@@ -266,7 +266,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* A page about one role, laid over the sketchbook. */
 :root:has(:is(.role, .works-page)[open]) { overflow: hidden; padding-right: var(--bar, 0); }
-.role { width: min(860px, 100% - 32px); max-width: none; max-height: min(840px, 100dvh - 40px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 14px solid transparent; border-image: url("/art/frame-ink-1.webp") 52 / 1 / 3px stretch; background: var(--sheet) url("/art/paper.webp") 0 0 / 320px; color: var(--ink); }
+.role { width: min(860px, 100% - 32px); max-width: none; max-height: min(880px, 100dvh - 24px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 14px solid transparent; border-image: url("/art/frame-ink-1.webp") 52 / 1 / 3px stretch; background: var(--sheet) url("/art/paper.webp") 0 0 / 320px; color: var(--ink); }
 :is(.role, .works-page)::backdrop { background: rgb(28 37 64 / 0.62); }
 .role-page { padding: 18px 26px 30px; }
 .role header { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-bottom: 22px; }
@@ -279,7 +279,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .role .shot { position: relative; background: var(--sheet); }
 .role .scene { width: 100% !important; }
 .photos { display: grid; gap: 14px; }
-.photos .shot { aspect-ratio: 16 / 9; }
+.photos .shot { aspect-ratio: var(--ratio); }
 .photos img { object-fit: cover; }
 .did { margin-top: 24px; }
 .did ul { display: grid; gap: 10px; margin-top: 12px; }
@@ -297,6 +297,8 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   .role-page { padding: 8px 8px 20px; }
   .role header { grid-template-columns: 1fr auto; gap: 12px; }
   .badge { display: none; }
+  .photos[data-count="3"] { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .photos[data-count="3"] .shot:first-child { grid-column: 1 / -1; }
 }
 .time h3 + p { margin-bottom: 4px; }
 

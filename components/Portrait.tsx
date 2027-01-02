@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import Scene, { poke } from "@/components/Scene";
 import { createSwing, ropePath } from "@/lib/swing";
 
-/** Hansel's picture in a golden frame on a rope. Pull it, throw it, or tap it; lib/swing.js does the physics.
+/** Hansel's picture in a thin wooden frame on a rope. Pull it, throw it, or tap it; lib/swing.js does the physics.
     Without scripts, or for visitors who prefer less motion, it simply hangs there. */
 export default function Portrait() {
   const ref = useRef<HTMLDivElement>(null);
@@ -86,8 +86,8 @@ export default function Portrait() {
       <svg className="ropes" aria-hidden="true">{["edge", "core", "twist"].map((part) => <path key={part} className={`rope ${part}`} />)}</svg>
       <span className="nail" aria-hidden="true" />
       <div className="hang">
-        <Image className="portrait" src="/portrait.webp" width={1122} height={1402} alt="Hansel in a black suit and tie, in front of a blue background" sizes="300px" loading="eager" draggable={false} />
-        <Image className="royal" src="/art/royal.webp" width={900} height={1180} alt="" sizes="380px" loading="eager" draggable={false} />
+        <Image className="portrait" src="/hansel.webp" width={899} height={1301} alt="Hansel in a dark polo shirt, sticking out his tongue a little" sizes="300px" loading="eager" draggable={false} />
+        <Image className="wood" src="/art/wood.webp" width={900} height={1180} alt="" sizes="380px" loading="eager" draggable={false} />
         <Scene name="peek" className="peek" />
       </div>
     </div>

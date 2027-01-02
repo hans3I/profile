@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { SECTIONS } from "@/lib/content";
 
-/** Slim bar at the top of the page. It marks the section being read. */
+/** The bar at the top of the page. It marks the section being read, gets slimmer once the page moves,
+    slides away on the way down and comes back on the way up. */
 export default function Nav() {
   const [active, setActive] = useState("");
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLUListElement>(null), bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const mark = () => {
@@ -23,6 +24,20 @@ export default function Nav() {
     };
   }, []);
 
+  useEffect(() => {
+    let turn = scrollY, down = false; // where the page last changed direction
+    const move = () => {
+      const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+      if (down ? y > turn : y < turn) turn = y;
+      else if (Math.abs(y - turn) > 8) { down = !down; turn = y; }
+      bar.current?.toggleAttribute("data-slim", y > 24);
+      bar.current?.toggleAttribute("data-away", down && y > 160);
+    };
+    move();
+    addEventListener("scroll", move, { passive: true });
+    return () => removeEventListener("scroll", move);
+  }, []);
+
   // The line under the menu slides to the section being read.
   useEffect(() => {
     const place = () => {
@@ -37,7 +52,7 @@ export default function Nav() {
   }, [active]);
 
   return (
-    <nav className="nav" aria-label="Sections">
+    <nav className="nav" ref={bar} aria-label="Sections">
       <div className="wrap">
         <a className="home" href="#hero">Hansel Stevan Boike</a>
         <ul ref={list} data-reading={active ? "" : undefined}>

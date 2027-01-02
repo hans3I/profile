@@ -22,11 +22,15 @@ export type Project = Work & {
 
 /** The page navigation. Each id belongs to a section in app/page.tsx. */
 export const SECTIONS = [
-  { id: "featured", label: "Featured" },
-  { id: "data", label: "Data" },
-  { id: "building", label: "Building" },
   { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "toolbox", label: "Toolbox" },
   { id: "contact", label: "Contact" },
+];
+
+export const ABOUT = [
+  "I study Informatics Engineering at Universitas Padjadjaran. I train models on images, text, sound and numbers that change over time, and I build the apps, games and tools around them.",
+  "I have entered six data competitions. My best results so far are top 12 at IFEST UNPAD and top 13 at ISFEST, both in 2026. I have also led a team of four on a VR project and run academic and career programs for students.",
 ];
 
 export const FEATURED: Project[] = [

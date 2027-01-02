@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { poke } from "@/components/Scene";
 
 /** The email address, with a button that copies it. */
 export function Email({ address }: { address: string }) {
@@ -13,7 +14,7 @@ export function Email({ address }: { address: string }) {
   return (
     <p className="email">
       <a href={`mailto:${address}`}>{address}</a>
-      <button type="button" aria-live="polite" onClick={() => navigator.clipboard.writeText(address).then(() => setCopied(true), () => {})}>
+      <button type="button" aria-live="polite" onClick={() => navigator.clipboard.writeText(address).then(() => { setCopied(true); poke("sender"); }, () => {})}>
         {copied ? "Copied" : "Copy"}
       </button>
     </p>

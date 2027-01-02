@@ -2,9 +2,12 @@
 
 import { useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
+import Doodle from "@/components/Doodle";
 import Numbers from "@/components/Numbers";
+import Scene, { poke } from "@/components/Scene";
 import { TOOLBOX } from "@/lib/content";
 
+const ICONS = [["chip", "purple"], ["code", "green"], ["browser", "orange"]] as const;
 const ALL = TOOLBOX.flatMap((group) => group.skills);
 
 /** Every skill opens the projects, competitions and experience behind it. */
@@ -16,6 +19,7 @@ export default function Toolbox() {
   const choose = (name: string, button: HTMLElement) => {
     const before = button.getBoundingClientRect().top;
     flushSync(() => setOpen(name));
+    poke("juggler");
     const moved = button.getBoundingClientRect().top - before;
     if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
   };
@@ -25,7 +29,7 @@ export default function Toolbox() {
       <div className="tool-groups">
         {TOOLBOX.map((group, n) => (
           <div key={group.title} className="tool-group" style={{ "--group": n } as CSSProperties}>
-            <h3>{group.title}</h3>
+            <h3><Doodle name={ICONS[n][0]} color={ICONS[n][1]} />{group.title}</h3>
             <ul>
               {group.skills.map(({ name }) => (
                 <li key={name}>
@@ -49,6 +53,7 @@ export default function Toolbox() {
         aria-live="polite"
         style={{ "--group": TOOLBOX.findIndex((g) => g.skills.includes(skill)) } as CSSProperties}
       >
+        <Scene name="juggler" className="juggler" />
         <p className="history-title">Where I used {skill.name}</p>
         <ul key={skill.name}>
           {skill.used.map((u, i) => (

@@ -1,25 +1,35 @@
+/* A sketchbook: white drawing paper, a pencil, and one box of crayons (the same as in lib/pen.js). */
 :root {
-  --paper: #f7fafc;
-  --tint: #dbe7f0;
-  --sky: #a9c8de;
-  --deep: #1c5475;
-  --soft: #4a5d73;
-  --ground: #10243e;
+  --sheet: #fff;
+  --paper: #fdfdfc;
+  --tint: #d5e0ea;
+  --deep: #1f5f99;
+  --soft: #4d586b;
+  --ink: #23293a;
+  --night: #1c2540;
+  --red: #e5484d;
+  --orange: #f2902f;
+  --yellow: #f9c832;
+  --green: #43a35c;
+  --blue: #3b8fd1;
+  --purple: #9a6bd0;
   --gap: clamp(72px, 10vw, 120px);
 }
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--paper); scroll-padding-top: 84px; overflow-anchor: none; }
-body { font: 400 17px/1.6 var(--font-text), Arial, sans-serif; color: var(--ground); }
+html { background: var(--paper) url("/art/paper.webp") 0 0 / 320px; scroll-padding-top: 84px; overflow-anchor: none; }
+body { font: 400 17px/1.6 var(--font-text), Arial, sans-serif; color: var(--ink); }
 ul, ol { list-style: none; padding: 0; }
 img { display: block; width: 100%; height: auto; }
 a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--deep); outline-offset: 4px; border-radius: 3px; }
 h1, h2, h3 { text-wrap: balance; }
-h1, h2 { font-family: var(--font-display), Arial, sans-serif; font-weight: 650; line-height: 1.15; }
-h1 { font-size: clamp(32px, 4.2vw, 46px); }
-h2 { font-size: clamp(25px, 2.6vw, 30px); }
+h1, h2 { font-family: var(--font-display), Arial, sans-serif; font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(38px, 4.8vw, 60px); }
+h2 { font-size: clamp(33px, 3.4vw, 42px); }
 h3 { font-size: 20px; font-weight: 650; line-height: 1.3; }
+.word { display: inline-block; white-space: nowrap; }
+.word span { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)) scale(var(--z)); }
 p { max-width: 60ch; text-wrap: pretty; }
 .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
 .quiet { font-size: 15px; color: var(--soft); }
@@ -28,68 +38,164 @@ p { max-width: 60ch; text-wrap: pretty; }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .links a { padding: 6px 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mark { padding: 0 0.3em 0 0.15em; margin-left: -0.15em; background: var(--swash) 0 92% / 100% 0.5em no-repeat; }
+.defs { position: absolute; width: 0; height: 0; }
+.scene { display: block; max-width: 100%; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Crayon and pencil frames, drawn in scripts/draw-art.py. */
+.project, .card, .me, .history, .shot, .figure { border: 12px solid transparent; border-image: var(--frame) 52 / 1 / 5px stretch; }
+.project, .card { --frame: url("/art/frame-ink-1.webp"); }
+.project:nth-child(2), .card:nth-child(even) { --frame: url("/art/frame-ink-2.webp"); }
+.shot { --frame: url("/art/frame-yellow-1.webp"); }
+.figure, .row:nth-of-type(even) .shot { --frame: url("/art/frame-yellow-2.webp"); }
+.me, .history { --frame: url("/art/frame-purple.webp"); }
+.blot { position: absolute; z-index: -1; width: 560px; aspect-ratio: 76 / 62; background: center / contain no-repeat; pointer-events: none; }
+.wrap:has(> .blot) { position: relative; }
+.margin { display: none; }
+.doodle { position: relative; display: inline-block; width: 1.7em; height: 1.7em; }
+.doodle::before { content: ""; position: absolute; inset: -12%; background: var(--patch) center / contain no-repeat; rotate: var(--turn); }
+.doodle svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; rotate: calc(var(--turn) * 0.25); }
+.doodle path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+h3:has(.doodle) { display: flex; align-items: center; gap: 0.55em; }
+h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
+
 .water { position: relative; overflow: hidden; height: clamp(40px, 6vw, 84px); }
 .water svg { position: absolute; inset: 0 auto auto 0; display: block; width: 200%; height: 100%; }
-.water .back { top: -14%; opacity: 0.45; }
+/* Back water is rubbed in with crayon, so the paper shows through. */
+.water .back { top: -14%; mask: url("/art/wax.webp") 0 0 / 260px; }
+.edge { fill: var(--ink); }
+.back .edge { fill: #2f7fc0; }
 
-.nav { position: sticky; z-index: 5; top: 0; background: var(--tint); }
+.nav { position: sticky; z-index: 5; top: 0; background: var(--sheet); }
+.nav::after { content: ""; position: absolute; inset: auto 0 -4px; height: 8px; background: url("/art/rule.webp") 0 0 / 2600px 8px repeat-x; pointer-events: none; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; }
 .nav ul { position: relative; display: flex; gap: 24px; }
-.nav ul::after { content: ""; position: absolute; left: 0; bottom: 9px; width: 1px; height: 2px; background: var(--ground); opacity: 0; transform-origin: 0 0; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); }
+.nav ul::after { content: ""; position: absolute; left: 0; bottom: 8px; width: 100px; height: 15px; background: url("/art/swash-red.webp") center / 100% 100%; opacity: 0; transform-origin: 0 0; transform: translateX(var(--x, 0)) scaleX(calc(var(--w, 0) / 100)); }
 .nav ul[data-reading]::after { opacity: 1; }
-.nav a { display: block; padding: 14px 0; font-size: 15px; line-height: 20px; color: var(--ground); text-decoration: none; }
+.nav a { position: relative; z-index: 1; display: block; padding: 14px 0; font-size: 15px; line-height: 20px; color: var(--ink); text-decoration: none; }
 .nav a:hover { color: var(--deep); }
 .nav .home { font-weight: 650; }
 
-/* The portrait stands between the two layers of water. The front one is the page rising over the introduction. */
-.hero { position: relative; background: var(--tint); }
-.hero .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-top: 56px; }
-.intro { align-self: center; padding-bottom: 88px; }
-.intro > p { margin-top: 20px; max-width: 52ch; }
-.portrait { position: relative; z-index: 1; flex: none; width: 260px; border-radius: 130px 130px 0 0; }
-.hero .water { position: absolute; left: 0; right: 0; bottom: -1px; fill: var(--paper); }
+/* The hero and the section below share one stage, so the stick figures can hop between them. */
+.stage { position: relative; }
+.crew { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.crew canvas { position: absolute; left: 0; top: 0; width: 150px; height: 150px; transform-origin: 0 0; }
+
+/* The sky. The balloon floats behind the title, and the portrait stands in the front wave. */
+.hero { position: relative; overflow: clip; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url("/art/sky.webp") center top / max(100%, 1300px) auto; opacity: 0.8; }
+.hero .wrap { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; min-height: 560px; padding-top: 48px; }
+.hero h1 { position: relative; z-index: 2; align-self: flex-start; padding-top: 28px; line-height: 1.02; pointer-events: none; }
+/* A little white paint around the letters keeps them readable over the balloon. */
+.hero h1 .word { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 1px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 3px #fff); }
+.last { display: flex; align-items: flex-end; line-height: 1; }
+.photo { position: relative; flex: none; width: 300px; }
+.portrait { position: relative; z-index: 1; border-radius: 150px 150px 0 0; }
+.photo::after { content: ""; position: absolute; z-index: 1; inset: -11px -14px -6px; background: url("/art/arch.webp") top / 100% auto no-repeat; }
+.peek { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 2px); translate: -50% 0; }
+.hero .water { position: absolute; left: 0; right: 0; bottom: -1px; fill: url(#paper); pointer-events: none; }
+.hero .back { fill: #8fcbee; }
 .hero .front { z-index: 2; }
-.wild span { display: inline-block; white-space: pre; font-stretch: var(--wide); }
+.balloon { position: absolute; z-index: 0; left: 225px; top: 12px; width: 280px; }
+.balloon img { rotate: 1.5deg; }
+.balloon .scene { margin: -5px auto 0; }
+.hero .cloud, .hero .sun { position: absolute; }
+.hero .one { left: 560px; top: 44px; width: 185px; }
+.hero .two { left: -150px; top: 236px; width: 150px; rotate: -4deg; }
+.hero .three { right: 20px; top: 8px; width: 120px; rotate: 3deg; }
+.hero .sun { right: -130px; top: 34px; width: 170px; }
+.wild { position: relative; display: flex; align-items: flex-end; margin-left: 6px; font-size: 2.35em; line-height: 0.78; }
+/* Drawn by title() in scripts/draw-art.py. The painter swaps the crayons. */
+.paint { display: flex; align-items: flex-end; margin: -0.1em 0 -0.1em -0.05em; }
+.letter { flex: none; height: 0.96em; background: var(--c) center / 100% 100%; }
+.letter + .letter { margin-left: -0.09em; }
+.letter.w { --c: var(--c1, url("/art/wild-w-0.webp")); aspect-ratio: 286 / 270; rotate: -3deg; }
+.letter.i { --c: var(--c2, url("/art/wild-i-0.webp")); aspect-ratio: 140 / 270; rotate: 3deg; translate: 0 0.04em; }
+.letter.l { --c: var(--c3, url("/art/wild-l-0.webp")); aspect-ratio: 196 / 270; rotate: -2deg; translate: 0 -0.03em; }
+.letter.d { --c: var(--c4, url("/art/wild-d-0.webp")); aspect-ratio: 230 / 270; rotate: 4deg; translate: 0 0.02em; }
+.trail { width: 0.42em; height: 0.4em; margin: 0 2px 0.08em 0; overflow: visible; }
+.trail path { fill: none; stroke: var(--red); stroke-linecap: round; stroke-linejoin: round; }
+.painter { flex: none; margin: 0 0 -34px -18px; pointer-events: auto; }
 
-main { padding-bottom: var(--gap); }
 section { padding-top: var(--gap); scroll-margin-top: -48px; }
-#featured { padding-top: 56px; }
+.about { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; padding-bottom: var(--gap); }
+.me { position: sticky; top: 136px; padding: 28px 32px 24px; background: var(--sheet); }
+.me p { margin-top: 14px; }
+.band .water, .after .water { fill: url(#paper); }
+.band .back { fill: #9fcdea; }
+.band section { padding: 48px 0 72px; }
+.after .back { fill: #f9d873; }
+.after .back .edge { fill: #e0a21c; }
+.after section { padding: 48px 0 var(--gap); }
+.star { width: 1.15em; height: 1.15em; margin-right: 0.45em; vertical-align: -0.2em; }
+.star path { fill: var(--yellow); fill-opacity: 0.75; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.row { display: grid; grid-template-columns: 400px 1fr; gap: 48px; align-items: center; margin-top: 56px; }
-.shot { display: block; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--tint); }
-.row .quiet + p { margin-top: 10px; }
+/* Two projects side by side and one below, centred. */
+.trio { display: grid; grid-template-columns: 1fr 1fr; gap: 132px 32px; margin-top: 124px; }
+.project { position: relative; background: var(--sheet); }
+.project:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 16px); }
+.project .shot, .project .figure { margin: 8px 8px 0; }
+.project .figure { padding: 12px 14px 6px; }
+.media { position: relative; }
+.project .media { position: static; }
+/* Figures stand on top of the cards and pictures. Those that sit let their legs hang over the edge. */
+.on-top { position: absolute; z-index: 1; bottom: calc(100% - 4px); right: 24px; }
+.reader { bottom: calc(100% - 30px); right: auto; left: 30px; }
+.gardener { right: 50%; translate: 50% 0; }
+.courier { right: 0; }
+/* Cars and bicycles fade in and out at the edges instead of being cut off. */
+.traffic, .courier { mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.traffic { mask-image: linear-gradient(90deg, transparent, #000 14%); }
+.project .shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.project .figure svg { width: 82%; margin-inline: auto; }
+.project .work-text { padding: 18px 24px 22px; }
+
+.more-works { margin-top: 72px; }
+.more-works > summary { display: block; width: fit-content; margin-inline: auto; position: relative; padding: 15px 38px; background: url("/art/button.webp") center / 100% 100%; color: var(--ink); font-family: var(--font-display), Arial, sans-serif; font-size: 26px; line-height: 30px; list-style: none; }
+.more-works > summary::-webkit-details-marker { display: none; }
+.more-works > summary:hover { text-decoration: none; }
+.puller { position: absolute; right: 100%; bottom: -8px; max-width: none; }
+#data, #building { padding-top: 64px; }
+
+.row { display: grid; grid-template-columns: 400px 1fr; gap: 48px; align-items: center; margin-top: 150px; }
+.row:first-of-type { margin-top: 130px; }
+/* Pictures and figures get the yellow frame from the sketch. */
+.shot { display: block; background: var(--sheet); }
+.work-text .quiet + p { margin-top: 10px; }
 
 /* Figures drawn from real results */
-.figure { margin: 0; padding: 18px 18px 14px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--tint); }
+.figure { margin: 0; padding: 12px 12px 8px; background: var(--sheet); }
 .figure svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .figure text { font-size: 14px; fill: var(--soft); }
-.figure .strong { fill: var(--ground); font-weight: 650; }
+.figure .strong { fill: var(--ink); font-weight: 650; }
 .figure figcaption { min-height: 46px; margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--soft); }
-.figure b { color: var(--ground); font-weight: 650; }
-.bar { fill: var(--sky); transform-box: fill-box; transform-origin: 50% 100%; }
-.bar[data-on] { fill: var(--deep); }
-.area.wrong { fill: var(--sky); opacity: 0.35; }
-.area.right { fill: var(--deep); opacity: 0.18; }
+.figure b { color: var(--ink); font-weight: 650; }
+.bar { fill: url(#hatch-blue); transform-box: fill-box; transform-origin: 50% 100%; }
+.bar[data-on] { fill: url(#hatch-red); }
+.area.wrong { fill: url(#hatch-orange); opacity: 0.55; }
+.area.right { fill: url(#hatch-blue); opacity: 0.5; }
 .line, .route { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.line.wrong { stroke: #6f9dbb; }
-.line.right, .route { stroke: var(--deep); }
-.stop { fill: #fff; stroke: var(--ground); stroke-width: 2.5; }
+.line.wrong { stroke: var(--orange); }
+.line.right { stroke: var(--deep); }
+.route { stroke: var(--red); }
+.line, .route, .stop { filter: url("#boil-1"); }
+.stop { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
 .switch { display: flex; gap: 8px; margin-bottom: 8px; }
-.switch button { padding: 6px 12px; border: 0; border-radius: 6px; background: var(--tint); color: var(--ground); font: inherit; cursor: pointer; }
-.switch button[aria-pressed="true"] { background: var(--deep); color: #fff; }
+.switch button { padding: 7px 14px; border: 0; background: url("/art/frame-ink-2.webp") center / 100% 100%; color: var(--ink); font: inherit; cursor: pointer; }
+.switch button[aria-pressed="true"], .tool-group li button[aria-pressed="true"][type] { background: url("/art/frame-ink-1.webp") center / 100% 100%, url("/art/button.webp") center / 100% 100%; }
 
 details { margin-top: 12px; }
 summary { width: fit-content; padding: 4px 0; color: var(--deep); cursor: pointer; }
-summary::marker { color: var(--sky); }
+summary::marker { color: var(--blue); }
 summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .more { padding: 4px 0 8px; }
 .more p + p { margin-top: 10px; }
 
 /* The tint says what kind of thing each card is. Cards without a picture share the last row. */
-.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 40px; }
-.card { grid-column: span 2; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--tint); }
-.card[data-card="sky"] { background: var(--tint); }
-.card[data-card="deep"] { background: #eaf0f5; }
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 100px; }
+.project, .row, .card { scroll-margin-top: 48px; }
+.pond { position: relative; }
+.fisher { position: absolute; z-index: 1; right: 60px; bottom: calc(100% - 112px); }
+.card { grid-column: span 2; background: var(--sheet); }
 .card img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .card-text { padding: 20px 22px 22px; }
 .card h3 + p { margin-top: 8px; }
@@ -99,39 +205,74 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .card:first-child, .card:nth-child(5) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .card:first-child .card-text, .card:nth-child(5) .card-text { padding: 28px 40px; }
 
-.time { position: relative; margin: 32px 0 var(--gap); padding-left: 34px; }
-.time::before, .time::after { content: ""; position: absolute; left: 5px; top: 29px; bottom: 29px; width: 2px; background: var(--tint); }
-.time::after { background: var(--deep); transform-origin: 0 0; }
-.time li::before { content: ""; position: absolute; z-index: 1; left: -34px; top: 23px; width: 12px; height: 12px; border: 2px solid var(--deep); border-radius: 50%; background: var(--paper); }
-.time li { position: relative; display: grid; grid-template-columns: 220px 1fr; gap: 4px 32px; padding: 16px 0; }
-.time .quiet { line-height: 26px; }
-.time div .quiet { margin-top: 6px; line-height: 1.55; }
+.time { --fill: 1; position: relative; margin-top: 12px; padding-left: 40px; }
+.time::before, .time::after { content: ""; position: absolute; left: 1px; top: 29px; bottom: 6px; width: 13px; background: url("/art/years-ahead.webp") 0 0 / 13px 420px repeat-y; }
+.time::after { background-image: url("/art/years-done.webp"); clip-path: inset(0 -9px calc(100% - var(--fill) * 100%) -9px); }
+.time li { position: relative; padding: 16px 0; }
+.time li::before { content: ""; position: absolute; z-index: 1; left: -46px; top: 15px; width: 28px; height: 28px; background: url("/art/patch-blue.webp") center / 96% no-repeat; filter: grayscale(1) opacity(0.45); }
+.time li:nth-child(2)::before { background-image: url("/art/patch-green.webp"); rotate: 80deg; }
+.time li:nth-child(3)::before { background-image: url("/art/patch-orange.webp"); rotate: 40deg; }
+.time li:nth-child(4)::before { background-image: url("/art/patch-purple.webp"); rotate: -60deg; }
+.time li:nth-child(5)::before { background-image: url("/art/patch-yellow.webp"); rotate: 110deg; }
+.time li:nth-child(6)::before { background-image: url("/art/patch-red.webp"); rotate: 15deg; }
+.time li[data-reached]::before { filter: none; }
+/* The line ends in an arrow: the newest role is last, and the years go on. */
+.time li:last-child { padding-bottom: 40px; }
+.time li:last-child::after { content: ""; position: absolute; z-index: 1; left: -40px; bottom: 6px; width: 13px; height: 12px; border: solid #b9d6ea; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.time[data-done] li:last-child::after { border-color: var(--blue); }
+.time h3 + p { margin-bottom: 4px; }
 
-.tools { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; min-height: 420px; margin-top: 32px; }
+.tools { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; min-height: 420px; margin-top: 56px; }
 .tool-group + .tool-group { margin-top: 28px; }
-.tool-group h3 { font-size: 15px; font-weight: 400; color: var(--soft); }
+.tool-group h3 { font-size: 18px; }
 .tool-group ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.tool-group button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--tint); color: var(--ground); font: inherit; font-size: 16px; line-height: 24px; cursor: pointer; }
-.tool-group button:hover { background: #c9dbe8; }
-.tool-group button[aria-pressed="true"] { background: var(--deep); color: #fff; }
-.history { padding: 24px 28px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--tint); }
+.tool-group button { padding: 8px 16px; border: 0; background: url("/art/frame-ink-1.webp") center / 100% 100%; color: var(--ink); font: inherit; font-size: 16px; line-height: 24px; cursor: pointer; }
+.tool-group li:nth-child(even) button { background-image: url("/art/frame-ink-2.webp"); }
+.tool-group li:nth-child(3n) button { rotate: -1.2deg; }
+.tool-group li:nth-child(4n + 1) button { rotate: 0.9deg; }
+.history { position: relative; padding: 24px 28px; background: var(--sheet); }
+.juggler { position: absolute; right: 40px; bottom: calc(100% - 2px); }
 .history-title { font-weight: 650; }
 .history li { margin-top: 16px; font-size: 16px; line-height: 1.5; }
 .history li > * { display: block; }
 .history li > strong { font-weight: 650; }
 
-footer .water { margin-bottom: -1px; fill: var(--ground); }
-footer .back { fill: var(--sky); opacity: 1; }
-.ending { padding: 32px 0 56px; background: var(--ground); color: var(--paper); }
-.ending a { color: var(--paper); }
-.ending :focus-visible { outline-color: var(--paper); }
-.clock { min-height: 1.6em; margin-top: 8px; color: var(--sky); }
+/* The last page is black paper, drawn on in white. */
+footer .water { margin-bottom: -1px; fill: var(--night); }
+footer .back { fill: #a9d2ee; }
+.ending { --sheet: var(--night); --ink: #f4f7fb; padding: 32px 0 56px; background: var(--night) url("/art/paper.webp") 0 0 / 320px; color: #f4f7fb; }
+.ending .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+.night { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; }
+.ending a { color: inherit; }
+.ending :focus-visible { outline-color: var(--yellow); }
+.clock { min-height: 1.6em; margin-top: 8px; color: #b9d9f0; }
 .email { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 20px 0 28px; font-size: 20px; }
-.email button { min-width: 84px; padding: 7px 14px; border: 0; border-radius: 6px; background: var(--deep); color: #fff; font: inherit; font-size: 15px; cursor: pointer; }
-.email button:hover { background: #27688f; }
+.email button { min-width: 84px; padding: 7px 14px; border: 0; background: url("/art/button.webp") center / 100% 100%; color: var(--night); font-weight: 650; font: inherit; font-size: 15px; cursor: pointer; }
 
+/* Where the watercolour dried, and what got scribbled in the margins. */
+.blot.a { left: -260px; top: 120px; rotate: 20deg; }
+.blot.b { right: -300px; bottom: 40px; width: 680px; rotate: -35deg; }
+.blot.c { left: -240px; top: 220px; width: 720px; rotate: 8deg; }
+.blot.d { right: -260px; top: 620px; width: 640px; rotate: 64deg; }
+.blot.e { left: -120px; bottom: -60px; width: 600px; rotate: -18deg; }
+.blot.f { left: 200px; top: -40px; width: 620px; rotate: 160deg; }
+.blot.g { right: -280px; top: 180px; rotate: 100deg; }
+.band, .after, .stage { overflow-x: clip; }
+@media (min-width: 1380px) {
+  .margin { display: block; position: absolute; left: -170px; top: 430px; width: 125px; height: 375px; background: url("/art/margin-1.webp") center / contain no-repeat; pointer-events: none; }
+  .margin.two { left: auto; right: -165px; top: 210px; background-image: url("/art/margin-2.webp"); }
+  .margin.three { top: 190px; background-image: url("/art/margin-3.webp"); }
+}
+@media (max-width: 1160px) { .hero .sun { right: 290px; top: 20px; width: 130px; } .hero .two, .hero .three { display: none; } }
 @media (max-width: 1000px) {
+  .hero .wrap { min-height: 500px; }
+  .photo { width: 250px; }
+  .hero .one, .hero .sun { display: none; }
+  .balloon { left: 150px; width: 250px; }
+  .painter { width: 92px !important; }
   .row { grid-template-columns: 5fr 6fr; gap: 32px; }
+  .about { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .me { padding: 24px; }
   .cards { grid-template-columns: 1fr 1fr; }
   .card:nth-child(n + 2) { grid-column: auto; display: block; }
   .card:nth-child(5) .card-text { padding: 20px 22px 22px; }
@@ -140,13 +281,22 @@ footer .back { fill: var(--sky); opacity: 1; }
 @media (max-width: 760px) {
   .nav .home { display: none; }
   .nav ul { flex: 1; justify-content: space-between; gap: 8px; }
-  .hero .wrap { flex-direction: column; align-items: flex-start; gap: 32px; padding-top: 36px; }
-  .intro { align-self: auto; padding-bottom: 0; }
-  .portrait { width: 200px; align-self: center; }
+  .hero .wrap { flex-direction: column; align-items: flex-start; gap: 20px; min-height: 0; padding-top: 16px; }
+  .photo { width: 200px; align-self: center; margin-top: 62px; }
+  .peek { width: 84px !important; }
+  .balloon { left: auto; right: 0; top: 4px; width: 190px; }
+  .balloon .scene { width: 118px !important; }
+  .painter { position: absolute; right: 0; top: 70%; width: 78px !important; margin: 0; }
+  .trio { row-gap: 128px; }
+  .puller { width: 88px !important; }
+  .night { width: 100%; }
+  .about { grid-template-columns: 1fr; }
+  .me { position: relative; top: 0; }
+  .trio { grid-template-columns: 1fr; }
+  .project:nth-child(3) { width: auto; }
   .row { grid-template-columns: 1fr; gap: 20px; }
   .cards, .card:first-child { grid-template-columns: 1fr; }
   .card:first-child .card-text { padding: 20px 22px 22px; }
-  .time li { grid-template-columns: 1fr; }
   /* The story opens right below the group that was tapped. */
   .tools { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .tool-groups { display: contents; }
@@ -154,6 +304,8 @@ footer .back { fill: var(--sky); opacity: 1; }
   .tool-group + .tool-group { margin-top: 0; }
   .tool-group button, .switch button { padding: 10px 14px; }
   .history { order: calc(var(--group) * 2 + 1); padding: 18px 20px; }
+  .history { margin-top: 84px; }
+  .juggler { right: 24px; width: 104px !important; }
 }
 /* Small movements. None of them run when the visitor asks for less motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -163,21 +315,33 @@ footer .back { fill: var(--sky); opacity: 1; }
 
   .water .front { animation: drift 24s linear infinite; }
   .water .back { animation: drift 38s linear infinite reverse; }
-  .wild span { animation: loosen 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.35s + var(--i) * 0.06s) backwards; transition: font-stretch 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 0.03s); }
-  .wild:hover span { font-stretch: calc(222% - var(--wide)); }
+  .letter { animation: plop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.2s + var(--i) * 0.1s) backwards; }
+  .balloon { animation: float 7s ease-in-out infinite; transform-origin: 50% 20%; }
+  .cloud { animation: sway 14s ease-in-out infinite; }
+  .cloud.two { animation-duration: 19s; animation-direction: reverse; }
+  /* Icons are redrawn a few times a second, like the figures. */
+  .doodle, .star { animation: boil 0.48s steps(1) infinite; }
+
+  .trail path { stroke-dasharray: 1; animation: streak 5s ease-in-out infinite; }
+  .trail path:nth-child(2) { animation-delay: 0.18s; }
+  .trail path:nth-child(3) { animation-delay: 0.36s; }
 
   .nav ul::after { transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s; }
 
-  .card, .shot { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .card, .shot { transition: transform 0.3s ease; }
   .card img, .shot img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   @media (hover: hover) {
-    .card:hover, .shot:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--sky), 0 12px 24px -14px rgb(16 36 62 / 0.35); }
-    .card:hover img, .shot:hover img { transform: scale(1.025); }
+    .card:hover, .row .shot:hover { transform: rotate(-0.6deg); }
+    .card:nth-child(even):hover, .row:nth-of-type(even) .shot:hover { transform: rotate(0.6deg); }
+    .card:hover img, .row .shot:hover img, .project .shot:hover img { transform: scale(1.025); }
+    .tool-group button:hover, .switch button:hover, .email button:hover, .more-works > summary:hover { rotate: -1.5deg; }
   }
-  .row:target h3, .card:target h3 { animation: found 1.8s ease-out 0.4s; }
+  .project:target h3, .row:target h3, .card:target h3 { animation: found 1.8s ease-out 0.4s; }
 
   details::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete; }
   details[open]::details-content { block-size: auto; }
+  .more-works::details-content { transition-duration: 0.6s; }
+  .more-works[data-instant]::details-content { transition: none; }
 
   .history li { animation: settle 0.35s ease-out calc(var(--i) * 0.06s) backwards; }
 
@@ -191,17 +355,19 @@ footer .back { fill: var(--sky); opacity: 1; }
     .figure:not([data-seen]) .route { opacity: 0; }
   }
 
-  /* The line through the years follows the reader down the page. */
+  .time li::before { transition: background-color 0.3s, border-color 0.3s; }
   @supports (animation-timeline: view()) {
-    .time { view-timeline: --years; }
-    .time::after { animation: grow linear both; animation-timeline: --years; animation-range: cover 30% cover 70%; }
-    .time li::before { animation: reach linear both; animation-timeline: view(); animation-range: cover 38% cover 46%; }
+    .star path { stroke-dasharray: 1; animation: trace linear both; animation-timeline: view(); animation-range: cover 8% cover 34%; }
+    .mark { animation: highlight linear both; animation-timeline: view(); animation-range: cover 10% cover 32%; }
   }
 }
 @keyframes drift { to { transform: translateX(-50%); } }
-@keyframes loosen { from { font-stretch: 100%; } }
-@keyframes found { 0%, 60% { background: var(--sky); box-shadow: 0 0 0 6px var(--sky); } }
+@keyframes plop { from { opacity: 0; transform: translateY(-30px) rotate(-24deg); } }
+@keyframes sway { 50% { transform: translateX(34px); } }
+@keyframes highlight { from { background-size: 0 0.5em; } }
+@keyframes boil { 0% { filter: url("#boil-0"); } 33% { filter: url("#boil-1"); } 66% { filter: url("#boil-2"); } }
+@keyframes found { 0%, 60% { background: var(--yellow); box-shadow: 0 0 0 6px var(--yellow); } }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes grow { from { transform: scaleY(0); } }
-@keyframes reach { from { background: var(--paper); border-color: var(--sky); } to { background: var(--deep); border-color: var(--deep); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2.5deg); } }
+@keyframes streak { 0% { stroke-dashoffset: 1; } 14%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }

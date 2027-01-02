@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Anybody, Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Caveat_Brush } from "next/font/google";
 import "./globals.css";
 
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const display = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-text" });
 
 export const metadata: Metadata = {

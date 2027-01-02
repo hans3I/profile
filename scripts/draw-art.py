@@ -336,6 +336,63 @@ def airplane():
     blade.save("propeller", 80)
 
 
+def royal():
+    """A gold frame fit for a king, with a crown and a ring for the rope. The window in it stays empty for the photo."""
+    global rng
+    rng = np.random.default_rng(31)
+    w, h = 900, 1180
+    sheet = Page(w, h)
+
+    def add(region, colors, width=7, slip=3):
+        part = Page(w, h)
+        painted(part, region, colors, "ink", width, slip)
+        k = part.a[..., None]
+        new = k + sheet.a[..., None] * (1 - k)
+        sheet.rgb = (part.rgb * k + sheet.rgb * sheet.a[..., None] * (1 - k)) / np.maximum(new, 1e-6)
+        sheet.a = new[..., 0]
+
+    def disc(x, y, r, squash=1.0):
+        a = np.linspace(0, 6.28, 22)
+        return shape(w, h, np.c_[x + r * np.cos(a), y + r * squash * np.sin(a)] + rng.normal(0, r * 0.04, (22, 2)))
+
+    def curl(x, y, sx, sy, size):
+        """A scroll of carved gold, drawn as one turning line."""
+        t = np.linspace(0, 1, 40)
+        r, a = size * (1 - 0.82 * t), 0.4 + t * 8.2
+        sheet.line(np.c_[x + sx * r * np.cos(a), y + sy * r * np.sin(a)], "ink", 7, 0.85)
+
+    yy, xx = np.mgrid[0:h, 0:w]
+    x0, x1, y0, y1 = 88, 812, 268, 1112  # the rails
+    wave = lambda v, a, b: 9 * np.abs(np.sin((v - a) / (b - a) * np.pi * 7))
+    outer = (xx > x0 - wave(yy, y0, y1)) & (xx < x1 + wave(yy, y0, y1)) & (yy > y0 - wave(xx, x0, x1)) & (yy < y1 + wave(xx, x0, x1))
+    inner = (xx > 196) & (xx < 704) & (yy > 376) & (yy < 1004)
+    add(outer & ~inner, ["yellow", "orange"], 9)
+    groove = [(140, 320), (760, 320), (760, 1060), (140, 1060), (140, 320)]
+    for a, b in zip(groove, groove[1:]):
+        sheet.line(np.linspace(a, b, 7) + rng.normal(0, 2, (7, 2)), "brown", 6, 0.7)
+    rim = [(196, 376), (704, 376), (704, 1004), (196, 1004), (196, 376)]
+    for a, b in zip(rim, rim[1:]):
+        sheet.line(np.linspace(a, b, 7) + rng.normal(0, 1.5, (7, 2)), "ink", 8, 0.9)
+    for x, sx in ((108, 1), (792, -1)):  # carved corners
+        for y, sy in ((288, 1), (1092, -1)):
+            add(disc(x, y, 62), ["yellow", "orange"], 8)
+            curl(x, y, sx, sy, 42)
+    for x, y, c in ((108, 690, "red"), (792, 690, "red"), (450, 1086, "blue")):  # a jewel on each rail
+        add(disc(x, y, 46, 1.25 if c == "red" else 0.9), ["yellow", "orange"], 8)
+        add(disc(x, y, 21, 1.25 if c == "red" else 0.9), [c, c], 6)
+
+    a = np.linspace(0, 6.28, 40)  # the ring for the rope
+    sheet.line(np.c_[450 + 25 * np.cos(a), 44 + 27 * np.sin(a)], "ink", 11, 0.95)
+    add(shape(w, h, np.vstack([bezier((335, 232), (322, 120), (400, 84), (450, 80)), bezier((450, 80), (500, 84), (578, 120), (565, 232))])), ["red", "purple"], 7)  # velvet
+    add(shape(w, h, [(318, 250), (286, 120), (362, 186), (392, 92), (450, 172), (508, 92), (538, 186), (614, 120), (582, 250)]) & ~shape(w, h, [(372, 214), (396, 150), (440, 214)]) & ~shape(w, h, [(528, 214), (504, 150), (460, 214)]), ["yellow", "orange"], 8)
+    for x, y in ((286, 112), (392, 84), (508, 84), (614, 112)):
+        add(disc(x, y, 16), ["yellow", "orange"], 6)
+    add(shape(w, h, [(306, 236), (594, 236), (588, 288), (312, 288)]), ["yellow", "yellow"], 8)
+    for x, c in ((360, "blue"), (450, "red"), (540, "green")):
+        add(disc(x, 262, 14), [c, c], 5)
+    sheet.save("royal", 82)
+
+
 def hero():
     global rng
     rng = np.random.default_rng(7)
@@ -373,12 +430,6 @@ def main():
         pg = Page(28, 900)
         pg.line(np.c_[14 + gaussian_filter(rng.normal(0, 6, 50), 1.6), np.linspace(-20, 920, 50)], c, 10, 0.8)
         pg.save(f"years-{n}")
-    pg = Page(660, 820)  # around the portrait
-    t = np.linspace(np.pi, 2 * np.pi, 60)
-    arch = np.vstack([[24, 840], np.c_[330 + 304 * np.cos(t), 330 + 306 * np.sin(t)], [636, 840]])
-    for i in range(3):
-        pg.stroke(arch + rng.normal(0, 4, 2), rng.uniform(6, 11), 0.84 - i * 0.14, "ink")
-    pg.save("arch", 80)
     for i, c in enumerate([("yellow", "orange"), ("blue", "green"), ("purple", "red"), ("green", "yellow"), ("blue", "purple")]):
         blot(f"blot-{i + 1}", c)
     margins()
@@ -391,6 +442,7 @@ def main():
     hero()
     ring()
     airplane()
+    royal()
 
 
 if __name__ == "__main__":

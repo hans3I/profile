@@ -10,13 +10,13 @@ type Point = [x: number, y: number];
 // which keeps the loop round on every screen.
 const FLIGHTS: [number, number, number?][][] = [
   // Up from the bottom, over, a dip, and up again.
-  [[0, 1.04], [0.12, 0.94], [0.31, 0.05], [0.51, 0.62], [0.72, 0], [0.87, 0.09], [1, -0.1]],
+  [[0, 1.04], [0.14, 0.94], [0.38, 0.05], [0.58, 0.62], [0.79, 0], [0.91, 0.07], [1, -0.1]],
   // A dive from the top left, then a long climb out.
-  [[0, -0.1], [0.16, 0.05], [0.4, 0.88], [0.56, 0.5], [0.74, 0], [0.88, 0.02], [1, 0.3]],
+  [[0, -0.1], [0.2, 0.05], [0.47, 0.88], [0.63, 0.5], [0.8, 0], [0.91, 0.02], [1, 0.25]],
   // A full loop in the open sky.
-  [[0, 0.5], [0.2, 0.66], [0.43, 0.8], [0.46, 0.42, 0.38], [0.46, 0.03], [0.46, 0.42, -0.38], [0.49, 0.8], [0.73, 0.04], [0.87, 0.06], [1, -0.1]],
+  [[0, 0.5], [0.25, 0.66], [0.53, 0.8], [0.56, 0.42, 0.38], [0.56, 0.03], [0.56, 0.42, -0.38], [0.59, 0.8], [0.8, 0.04], [0.91, 0.06], [1, -0.1]],
   // Quick hops all the way across.
-  [[0, 0.5], [0.15, 0.02], [0.31, 0.6], [0.46, 0.02], [0.59, 0.5], [0.75, -0.02], [0.89, 0.36], [1, 0.1]],
+  [[0, 0.5], [0.18, 0.02], [0.37, 0.6], [0.54, 0.02], [0.68, 0.5], [0.82, -0.02], [0.92, 0.3], [1, 0.1]],
 ];
 
 /** A smooth curve through the points, as evenly timed keyframes with the nose along the path. */
@@ -55,18 +55,28 @@ export default function Plane() {
   useEffect(() => {
     const plane = ref.current!, still = matchMedia("(prefers-reduced-motion: reduce)");
     let last = -1, timer = 0, flight: Animation | undefined;
+    /** The current flight, measured for the window as it is now. */
+    const route = () => {
+      const wide = plane.offsetWidth * 1.15, drop = parseFloat(getComputedStyle(plane).getPropertyValue("--drop"));
+      return keyframes(FLIGHTS[last].map(([x, y, side = 0]): Point => [x * (plane.parentElement!.clientWidth + wide) - wide + side * drop, y * drop]));
+    };
+    // Zooming or resizing in mid-air moves the edges of the sky.
+    const refit = () => { if ("flying" in plane.dataset) (flight?.effect as KeyframeEffect).setKeyframes(route()); };
+    addEventListener("resize", refit);
     const fly = () => {
       if (still.matches) { timer = window.setTimeout(fly, 5000); return; }
       // Any flight but the one just seen.
       const pick = last < 0 ? Math.floor(Math.random() * FLIGHTS.length) : (last + 1 + Math.floor(Math.random() * (FLIGHTS.length - 1))) % FLIGHTS.length;
       last = pick;
-      const wide = plane.offsetWidth * 1.15, drop = parseFloat(getComputedStyle(plane).getPropertyValue("--drop"));
-      const points = FLIGHTS[pick].map(([x, y, side = 0]): Point => [x * (innerWidth + wide) - wide + side * drop, y * drop]);
-      flight = plane.animate(keyframes(points), { duration: pick === 2 ? 3300 : 2600 });
-      flight.onfinish = () => { timer = window.setTimeout(fly, 5000 + Math.random() * 3000); };
+      flight = plane.animate(route(), { duration: pick === 2 ? 3300 : 2600 });
+      plane.dataset.flying = "";
+      flight.onfinish = () => {
+        delete plane.dataset.flying; // out of sight until the next flight
+        timer = window.setTimeout(fly, 5000 + Math.random() * 3000);
+      };
     };
     timer = window.setTimeout(fly, 1500);
-    return () => { clearTimeout(timer); flight?.cancel(); };
+    return () => { clearTimeout(timer); flight?.cancel(); delete plane.dataset.flying; removeEventListener("resize", refit); };
   }, []);
 
   return (

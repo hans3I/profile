@@ -12,6 +12,8 @@ type Work = {
   learned: string;
   skills: string[];
   links?: Link[];
+  /** How finished it is, and why there is no link. Every project without a link needs one. */
+  status?: string;
 };
 
 export type Project = Work & {
@@ -22,11 +24,14 @@ export type Project = Work & {
 
 /** The page navigation. Each id belongs to a section in app/page.tsx. */
 export const SECTIONS = [
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "toolbox", label: "Toolbox" },
   { id: "contact", label: "Contact" },
 ];
+
+/** One plain line under the title. */
+export const INTRO = "Informatics student at Universitas Padjadjaran, working on machine learning, data and software.";
 
 export const ABOUT = [
   "I study Informatics Engineering at Universitas Padjadjaran. I train models on images, text, sound and numbers that change over time, and I build the apps, games and tools around them.",
@@ -50,6 +55,7 @@ export const FEATURED: Project[] = [
   {
     id: "headline",
     title: "Headline check",
+    status: "Code not public",
     figure: "headline",
     about: "A language task: does the headline match the article beneath it? Scored an F1 of 0.921.",
     note: "Top 12, IFEST UNPAD 2026",
@@ -73,6 +79,7 @@ export const DATA: Project[] = [
   {
     id: "ev",
     title: "EV demand",
+    status: "Code not public",
     figure: "charging",
     about: "Forecasting how much charging electric vehicles will need. Scored an RMSE of 0.068.",
     note: "Top 13, ISFEST 2026",
@@ -83,6 +90,7 @@ export const DATA: Project[] = [
   {
     id: "birds",
     title: "Bird calls",
+    status: "Code not public",
     picture: { src: "/projects/bird-calls.webp", width: 1437, height: 938, alt: "Spectrograms of six recordings from three kinds of bird" },
     about: "Telling birds apart by sound, and spotting calls that match none of the known ones. Scored an F1 of 0.591.",
     note: "Top 32, NPC DSC 2026",
@@ -110,8 +118,9 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     kind: "Roblox game",
     card: "sky",
     title: "Fishing & Chilling",
+    status: "In development, code not public",
     picture: { src: "/projects/fishing-chilling.webp", width: 1200, height: 694, alt: "A player fishing from a wooden pier below a red and white lighthouse" },
-    about: "In development. A calm Roblox fishing game with 5 zones, changing weather, quests and fish to collect.",
+    about: "A calm Roblox fishing game with 5 zones, changing weather, quests and fish to collect.",
     learned: "Getting weather, quests and fish to work together in one world.",
     skills: ["Luau", "Game design", "World building"],
   },
@@ -120,8 +129,9 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     kind: "Web app",
     card: "mist",
     title: "PanganBantu",
+    status: "Prototype, code not public",
     picture: { src: "/projects/pangan-bantu.webp", width: 1200, height: 750, alt: "The home screen with a three-day menu, its cost and the savings from food already in stock" },
-    about: "Prototype. Plans meals and a shopping list around a budget and what is already in the kitchen.",
+    about: "Plans meals and a shopping list around a budget and what is already in the kitchen.",
     learned: "Turning a budget and a pantry into a plan that a computer can solve.",
     skills: ["React", "TypeScript", "FastAPI", "SQL", "Optimisation"],
   },
@@ -155,6 +165,7 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     kind: "Game bot",
     card: "sky",
     title: "PixelFish",
+    status: "Code not public",
     picture: { src: "/projects/pixelfish.webp", width: 1600, height: 583, alt: "A captured frame of the fishing bar, above the two outlines the bot picks out of it" },
     about: "A bot that watches the screen, works out what is happening and decides its next move.",
     learned: "Picking shapes out of a moving screen fast enough to react to them.",
@@ -165,7 +176,8 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     kind: "Windows tool",
     card: "deep",
     title: "nfwm",
-    about: "In development. A tiling window manager for Windows, written in Rust and run from a config file.",
+    status: "In development",
+    about: "A tiling window manager for Windows, written in Rust and run from a config file.",
     learned: "Talking directly to Windows, and handling the odd ways real app windows behave.",
     skills: ["Rust", "Windows API", "Systems programming"],
     links: [{ label: "Code", href: "https://github.com/hans3I/nfwm" }],
@@ -175,7 +187,8 @@ export const BUILDING: (Work & { kind: string; card: "sky" | "mist" | "deep"; pi
     kind: "Web app",
     card: "mist",
     title: "Detektif Kemasan",
-    about: "Prototype for AIC 2026. Reads customer complaints and ranks where in the supply chain the problem probably began.",
+    status: "Prototype for AIC 2026, code not public",
+    about: "Reads customer complaints and ranks where in the supply chain the problem probably began.",
     learned: "Ranking likely causes without claiming proof.",
     skills: ["Next.js", "TypeScript", "PostgreSQL", "Docker"],
   },

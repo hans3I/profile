@@ -50,9 +50,9 @@ export default function Toolbox() {
         style={{ "--group": TOOLBOX.findIndex((g) => g.skills.includes(skill)) } as CSSProperties}
       >
         <p className="history-title">Where I used {skill.name}</p>
-        <ul>
-          {skill.used.map((u) => (
-            <li key={u.where}>
+        <ul key={skill.name}>
+          {skill.used.map((u, i) => (
+            <li key={u.where} style={{ "--i": i } as CSSProperties}>
               <strong>{u.href ? <a href={u.href}>{u.where}</a> : u.where}</strong>
               <span className="quiet">{u.kind}</span>
               <span><Numbers>{u.how}</Numbers></span>

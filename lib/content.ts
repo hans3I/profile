@@ -2,6 +2,9 @@ export type Link = { label: string; href: string };
 
 export type Picture = { src: string; width: number; height: number; alt: string };
 
+/** Figures drawn from real results, in components/Figures.tsx. */
+export type FigureName = "charging" | "headline" | "route";
+
 type Work = {
   id: string;
   title: string;
@@ -15,8 +18,7 @@ export type Project = Work & {
   note: string;
   /** What the data or the tests showed. */
   insight?: string;
-  picture: Picture;
-};
+} & ({ picture: Picture; figure?: never } | { figure: FigureName; picture?: never });
 
 /** The page navigation. Each id belongs to a section in app/page.tsx. */
 export const SECTIONS = [
@@ -44,7 +46,7 @@ export const FEATURED: Project[] = [
   {
     id: "headline",
     title: "Headline check",
-    picture: { src: "/projects/headline-check.webp", width: 1600, height: 939, alt: "Chart from the report: matching headlines share slightly more wording with their article than mismatched ones" },
+    figure: "headline",
     about: "A language task: does the headline match the article beneath it? Scored an F1 of 0.921.",
     note: "Top 12, IFEST UNPAD 2026",
     insight: "Most wrong headlines looked right. A single name or place had been swapped, so similar wording alone could not catch them.",
@@ -67,7 +69,7 @@ export const DATA: Project[] = [
   {
     id: "ev",
     title: "EV demand",
-    picture: { src: "/projects/ev-demand.webp", width: 1600, height: 920, alt: "Chart of average charging use by hour, highest around midday and early evening" },
+    figure: "charging",
     about: "Forecasting how much charging electric vehicles will need. Scored an RMSE of 0.068.",
     note: "Top 13, ISFEST 2026",
     insight: "A station’s own routine, by hour and by weekday or weekend, says the most about how busy it will be.",
@@ -87,8 +89,8 @@ export const DATA: Project[] = [
   {
     id: "delivery",
     title: "Last mile",
-    picture: { src: "/projects/last-mile.webp", width: 1600, height: 971, alt: "Chart comparing costs: the quick method is far cheaper than the exact one in both fuel price scenarios" },
-    about: "Plans a courier’s route to 13 customers two ways, quick or exact, and compares what each one costs. I wrote the quick method and the data loader.",
+    figure: "route",
+    about: "Plans a courier’s route through 13 stops two ways, quick or exact, and compares what each one costs. I wrote the quick method and the data loader.",
     note: "Python, team of 5",
     insight: "The exact route is 125 km and takes seconds to find. The quick one is 144 km and takes a fraction of a millisecond.",
     learned: "The shortest route is not always the cheapest. With the server costs we assumed, the quick method won even when fuel cost 4 times as much.",

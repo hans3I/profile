@@ -1,17 +1,27 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
+import { Email, JakartaTime } from "@/components/Ending";
+import Figure from "@/components/Figures";
 import Nav from "@/components/Nav";
 import Numbers from "@/components/Numbers";
 import Toolbox from "@/components/Toolbox";
 import { BUILDING, DATA, EMAIL, FEATURED, SOCIALS, TIMELINE, type Link, type Project } from "@/lib/content";
 
-/** The same slow wave closes the introduction and opens the ending. */
-function Wave() {
+/** Slow water closes the introduction and opens the ending. The path repeats halfway, so it can drift without a seam. */
+function Water() {
   return (
-    <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 52C180 12 380 4 620 32s470 50 820 2v57H0Z" />
-    </svg>
+    <div className="water" aria-hidden="true">
+      {["back", "front"].map((layer) => (
+        <svg key={layer} className={layer} viewBox="0 0 2880 90" preserveAspectRatio="none">
+          <path d="M0 45C240 8 480 8 720 45S1200 82 1440 45S1920 8 2160 45S2640 82 2880 45V90H0Z" />
+        </svg>
+      ))}
+    </div>
   );
 }
+
+/** Each letter settles at its own width: the small ideas running wild. */
+const WILD = [["r", 112], ["u", 90], ["n", 126], [" ", 100], ["w", 118], ["i", 84], ["l", 130], ["d", 104]] as const;
 
 /** What a project taught me stays folded until someone asks for it. */
 function More({ title, insight, learned, skills }: { title: string; insight?: string; learned: string; skills: string[] }) {
@@ -41,9 +51,11 @@ function Links({ title, links }: { title: string; links?: Link[] }) {
 function Row({ project: p }: { project: Project }) {
   return (
     <article id={p.id} className="row">
-      <a className="shot" href={p.picture.src} aria-label={`Full picture: ${p.picture.alt}`}>
-        <Image {...p.picture} alt="" sizes="(max-width: 760px) 92vw, 400px" />
-      </a>
+      {p.figure ? <Figure name={p.figure} /> : (
+        <a className="shot" href={p.picture.src} aria-label={`Full picture: ${p.picture.alt}`}>
+          <Image {...p.picture} alt="" sizes="(max-width: 760px) 92vw, 400px" />
+        </a>
+      )}
       <div>
         <h3>{p.title}</h3>
         <p className="quiet">{p.note}</p>
@@ -62,7 +74,15 @@ export default function Home() {
       <header className="hero" id="hero">
         <div className="wrap">
           <div className="intro">
-            <h1>Hansel lets small ideas run wild</h1>
+            <h1>
+              <span className="sr">Hansel lets small ideas run wild</span>
+              <span aria-hidden="true">
+                Hansel lets<br />small ideas<br />
+                <span className="wild">
+                  {WILD.map(([letter, width], i) => <span key={i} style={{ "--i": i, "--wide": `${width}%` } as CSSProperties}>{letter}</span>)}
+                </span>
+              </span>
+            </h1>
             <p>I study Informatics Engineering at Universitas Padjadjaran. I train models on images, text, sound and numbers that change over time, and I build the apps, games and tools around them.</p>
             <p className="links">
               {SOCIALS.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
@@ -70,7 +90,7 @@ export default function Home() {
           </div>
           <Image className="portrait" src="/portrait.webp" width={1122} height={1402} alt="Hansel in a black suit and tie, in front of a blue background" sizes="260px" loading="eager" />
         </div>
-        <Wave />
+        <Water />
       </header>
 
       <main>
@@ -126,11 +146,12 @@ export default function Home() {
       </main>
 
       <footer id="contact">
-        <Wave />
+        <Water />
         <div className="ending">
           <div className="wrap">
             <h2>Tell me a small idea</h2>
-            <a className="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <JakartaTime />
+            <Email address={EMAIL} />
             <p className="links">
               {SOCIALS.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
               <a href="#hero">Back to the top</a>

@@ -420,7 +420,8 @@ footer .back { fill: #a9d2ee; }
 .email { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 26px; font-size: 20px; }
 .email button { min-width: 84px; padding: 7px 14px; border: 0; background: url("/art/button.webp") center / 100% 100%; color: var(--night); font-weight: 650; font: inherit; font-size: 15px; cursor: pointer; }
 
-.works, .band, .after, .stage { overflow-x: clip; }
+/* Titles drop in larger than they end up, the picture swings and the line under the menu slides. None may make the page wider than the screen. */
+.nav, .hero, .works, .band, .after, .stage, footer { overflow-x: clip; }
 @media (max-width: 1160px) { .hero .sun { right: 290px; top: 20px; width: 130px; } .hero .two, .hero .three { display: none; } }
 @media (max-width: 1000px) {
   .hero .wrap { min-height: 600px; }

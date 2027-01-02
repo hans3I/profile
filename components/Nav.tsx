@@ -1,50 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SECTIONS } from "@/lib/content";
 
-/** Page navigation with a marker that slides to the section being read. */
+/** Slim bar at the top of the page. It marks the section being read. */
 export default function Nav() {
   const [active, setActive] = useState("");
-  const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const seen = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id);
-          else setActive((now) => (now === e.target.id ? "" : now));
-        }
-      },
-      { rootMargin: "-45% 0px -54% 0px" },
-    );
-    for (const { id } of SECTIONS) {
-      const el = document.getElementById(id);
-      if (el) seen.observe(el);
-    }
-    return () => seen.disconnect();
+    const mark = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const reached = SECTIONS.filter(({ id }) => atEnd || (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.45);
+      setActive(reached.at(-1)?.id ?? "");
+    };
+    mark();
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    return () => {
+      removeEventListener("scroll", mark);
+      removeEventListener("resize", mark);
+    };
   }, []);
 
-  useEffect(() => {
-    const place = () => {
-      const link = list.current?.querySelector<HTMLElement>("[aria-current]");
-      list.current?.style.setProperty("--x", `${link?.offsetLeft ?? 0}px`);
-      list.current?.style.setProperty("--w", `${link?.offsetWidth ?? 0}px`);
-    };
-    place();
-    addEventListener("resize", place);
-    return () => removeEventListener("resize", place);
-  }, [active]);
-
   return (
-    <nav className="nav" aria-label="Sections" data-reading={active ? "" : undefined}>
-      <ul ref={list}>
-        {SECTIONS.map(({ id, label }) => (
-          <li key={id}>
-            <a href={`#${id}`} aria-current={active === id ? "true" : undefined}>{label}</a>
-          </li>
-        ))}
-      </ul>
+    <nav className="nav" aria-label="Sections">
+      <div className="wrap">
+        <a className="home" href="#hero">Hansel Stevan Boike</a>
+        <ul>
+          {SECTIONS.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={active === id ? "true" : undefined}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

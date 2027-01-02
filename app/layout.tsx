@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Anybody, Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
+
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-text" });
 
 export const metadata: Metadata = {
   title: "Hansel Stevan Boike",
@@ -8,12 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );

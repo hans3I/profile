@@ -1,8 +1,8 @@
 # Hansel Stevan Boike: portfolio
 
-One continuous page where the headline, projects, skills and contact link all grow out of the same moving waves.
+One quiet page: an introduction, projects, studies, skills and contact links. What each project taught me opens on request.
 
-Built with Next.js 16, React 19 and TypeScript. The waves are plain SVG, with no animation library. The typeface is [Anybody](https://fonts.google.com/specimen/Anybody).
+Built with Next.js 16, React 19 and TypeScript. Headings are set in [Anybody](https://fonts.google.com/specimen/Anybody), text in [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next).
 
 ## Run it
 
@@ -21,14 +21,14 @@ Projects, skills, studies, roles and contact links are in `lib/content.ts`.
 - Each project says what was `learned` and which `skills` it used. `insight` is what the data or tests showed.
 - `TOOLBOX` lists the skills, and where each one was used. Links such as `#ev` jump to a project's `id`.
 
-The headline is in `app/page.tsx` (for screen readers) and at the top of `lib/flow.js` (the drawn letters). Change both.
+The headline and introduction are in `app/page.tsx`. The card layout in "Things I'm building" follows the order of `BUILDING`: first and fifth are wide, and the last two need no picture.
 
 ## Files
 
 ```
-app/page.tsx          The page's text and structure
-app/globals.css       Colours, type and layout
-lib/content.ts        Everything that changes over time
-lib/flow.js           Draws the waves, letters and picture frames
-components/Flow.tsx   Starts and stops the drawing in the browser
+app/page.tsx             The page's text and structure
+app/globals.css          Colours, type and layout
+lib/content.ts           Everything that changes over time
+components/Nav.tsx       The menu, which marks the section being read
+components/Toolbox.tsx   The skill picker
 ```

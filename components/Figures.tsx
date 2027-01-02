@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { poke } from "@/components/Scene";
 import type { FigureName } from "@/lib/content";
 
 /** True once the element has come into view, so a figure draws itself when it is looked at. */
@@ -106,7 +107,46 @@ function Route() {
   );
 }
 
-const FIGURES: Record<FigureName, () => React.JSX.Element> = { charging: Charging, headline: Headline, route: Route };
+/** Three windows in the three panels nfwm has: [x, y, width, height] on a 400 by 236 screen. */
+const PANELS = {
+  Columns: [[14, 14, 119, 184], [141, 14, 119, 184], [268, 14, 118, 184]],
+  Rows: [[14, 14, 372, 56], [14, 78, 372, 56], [14, 142, 372, 56]],
+  Stack: [[14, 14, 372, 184], [14, 36, 372, 162], [14, 58, 372, 140]],
+};
+
+function Windows() {
+  const [panel, setPanel] = useState<keyof typeof PANELS>("Columns");
+  return (
+    <figure className="figure" {...useSeen()}>
+      <svg viewBox="0 0 400 236" role="img" aria-label={`A screen with three windows arranged by nfwm: ${panel.toLowerCase()}`}>
+        <rect className="screen" x="3" y="3" width="394" height="230" rx="9" />
+        <path className="screen" d="M4 209H396M14 221H30M38 221H54M62 221H78M358 221H386" />
+        {PANELS[panel].map(([x, y, width, height], i) => {
+          const at = { x, y, width, height }, bar = { x, y, width, height: 17 };
+          return (
+            <g key={i} className="window" style={{ "--i": i } as CSSProperties}>
+              <rect className="back" {...at} style={at} />
+              <rect className="tint" {...at} style={at} fill={`url(#hatch-${["blue", "orange", "red"][i]})`} />
+              <rect className="back" {...bar} style={bar} />
+              <rect className="edge" {...bar} style={bar} />
+              <rect className="edge" {...at} style={at} />
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>
+        <span className="switch">
+          {(Object.keys(PANELS) as (keyof typeof PANELS)[]).map((name) => (
+            <button key={name} type="button" aria-pressed={name === panel} onClick={() => { setPanel(name); poke("tidier"); }}>{name}</button>
+          ))}
+        </span>
+        A drawing of the three ways nfwm arranges windows.
+      </figcaption>
+    </figure>
+  );
+}
+
+const FIGURES: Record<FigureName, () => React.JSX.Element> = { charging: Charging, headline: Headline, route: Route, windows: Windows };
 
 /** A project's result, drawn from its real data instead of a screenshot. */
 export default function Figure({ name }: { name: FigureName }) {

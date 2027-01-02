@@ -68,7 +68,7 @@ const DRAWN: Record<string, { icon: DoodleName; color: string; scene?: string }>
   nutrition: { icon: "cupcake", color: "red" },
   comments: { icon: "chat", color: "green" },
   pixelfish: { icon: "gamepad", color: "purple" },
-  nfwm: { icon: "layout-grid", color: "blue" },
+  nfwm: { icon: "layout-grid", color: "blue", scene: "tidier" },
   detektif: { icon: "search", color: "orange" },
 };
 
@@ -91,11 +91,11 @@ function Mark({ color = "yellow", children }: { color?: string; children: string
 function More({ title, insight, learned, skills }: { title: string; insight?: string; learned?: string; skills: string[] }) {
   return (
     <details>
-      <summary>{learned ? "What I learned" : "Skills used"}<span className="sr"> {learned ? "from" : "in"} {title}</span></summary>
+      <summary>{learned ? "What I learned" : insight ? "What I found" : "Skills used"}<span className="sr"> {learned ? "from" : "in"} {title}</span></summary>
       <div className="more">
         {insight && <p><Numbers>{insight}</Numbers></p>}
         {learned && <p><Numbers>{learned}</Numbers></p>}
-        <p className="quiet">{learned && "Skills used: "}{skills.join(", ")}</p>
+        <p className="quiet">{(learned || insight) && "Skills used: "}{skills.join(", ")}</p>
       </div>
     </details>
   );
@@ -114,11 +114,43 @@ function Links({ title, links, status }: { title: string; links?: Link[]; status
   );
 }
 
-/** `open` puts the main finding on the card instead of folding it away. */
-function Work({ project: p, className, open }: { project: Project; className: string; open?: boolean }) {
+/** The four main projects. Each has a layout of its own in globals.css, and its main finding in plain sight. */
+function Feature({ project: p }: { project: Project }) {
+  const { icon, color, scene } = DRAWN[p.id];
+  const actor = scene && <Scene name={scene} className={`on-top ${scene}`} />;
+  const media = p.figure ? <div className="media">{p.id === "headline" && actor}<Figure name={p.figure} /></div> : (
+    <a className="shot" href={p.picture.src} aria-label={`Full picture: ${p.picture.alt}`}>
+      <Image {...p.picture} alt="" sizes={p.id === "traffic" ? "(max-width: 760px) 620px, 1060px" : "(max-width: 760px) 92vw, 500px"} />
+    </a>
+  );
+  // A project with a quote opens its findings with it, so the chart's message goes below the fold.
+  const found = p.quote ? p.learned : p.insight ?? p.learned;
+  return (
+    <article id={p.id} className={`project ${p.id}`}>
+      {p.id !== "headline" && actor}
+      {p.id !== "nfwm" && media}
+      <div className="work-text">
+        <div>
+          <h3><Doodle name={icon} color={color} />{p.title}</h3>
+          <p className="quiet">{p.note}</p>
+          <p><Numbers>{p.about}</Numbers></p>
+        </div>
+        <div>
+          {p.quote ? <p className="quote">{p.quote}</p> : <p className="finding"><strong>{p.insight ? "What I found" : "What I learned"}</strong></p>}
+          <p className="found"><Numbers>{found}</Numbers></p>
+          <More title={p.title} insight={p.quote ? p.insight : undefined} learned={!p.quote && p.insight ? p.learned : undefined} skills={p.skills} />
+          <Links title={p.title} links={p.links} status={p.status} />
+        </div>
+      </div>
+      {p.id === "nfwm" && media}
+    </article>
+  );
+}
+
+function Work({ project: p }: { project: Project }) {
   const { icon, color, scene } = DRAWN[p.id];
   return (
-    <article id={p.id} className={className}>
+    <article id={p.id} className="row">
       <div className="media">
       {scene && <Scene name={scene} className={`on-top ${scene}`} />}
       {p.figure ? <Figure name={p.figure} /> : (
@@ -131,8 +163,7 @@ function Work({ project: p, className, open }: { project: Project; className: st
         <h3><Doodle name={icon} color={color} />{p.title}</h3>
         <p className="quiet">{p.note}</p>
         <p><Numbers>{p.about}</Numbers></p>
-        {open && <p className="finding"><strong>{p.insight ? "What I found" : "What I learned"}</strong><Numbers>{p.insight ?? p.learned}</Numbers></p>}
-        <More title={p.title} insight={open ? undefined : p.insight} learned={open && !p.insight ? undefined : p.learned} skills={p.skills} />
+        <More title={p.title} insight={p.insight} learned={p.learned} skills={p.skills} />
         <Links title={p.title} links={p.links} status={p.status} />
       </div>
     </article>
@@ -184,15 +215,15 @@ export default function Home() {
           <section className="wrap" id="projects">
             <Blot n={2} className="c" /><Blot n={3} className="d" /><Blot n={4} className="e" /><span className="margin right two" aria-hidden="true" />
             <h2><Star /><Mark>Projects</Mark></h2>
-            <p className="lead">One watches roads, one reads the news, one grows a forest.</p>
-            <div className="trio">
-              {FEATURED.map((p) => <Work key={p.id} project={p} className="project" open />)}
+            <p className="lead">One watches roads, one reads the news, one grows a forest and one tidies windows.</p>
+            <div className="features">
+              {FEATURED.map((p) => <Feature key={p.id} project={p} />)}
             </div>
             <MoreWorks>
               <div id="data">
                 <h2><Mark color="green">Data & intelligence</Mark></h2>
                 <p className="lead">Two competitions and a course project, and what the numbers taught me.</p>
-                {DATA.map((p) => <Work key={p.id} project={p} className="row" />)}
+                {DATA.map((p) => <Work key={p.id} project={p} />)}
               </div>
               <div id="building">
                 <h2><Mark color="orange">Things I’m building</Mark></h2>

@@ -146,24 +146,36 @@ section { padding-top: var(--gap); scroll-margin-top: -48px; }
 .star { width: 1.15em; height: 1.15em; margin-right: 0.45em; vertical-align: -0.2em; }
 .star path { fill: var(--yellow); fill-opacity: 0.75; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Two projects side by side and one below, centred. */
-.trio { display: grid; grid-template-columns: 1fr 1fr; gap: 132px 32px; margin-top: 124px; }
+/* Four main projects, each laid out differently: a big screen, a page with a chart, and a smaller pair. */
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 132px 32px; align-items: start; margin-top: 124px; }
 .project { position: relative; background: var(--sheet); }
-.project:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 16px); }
+.project.traffic, .project.headline { grid-column: 1 / -1; }
+.traffic .work-text { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; padding: 24px 28px 26px; }
+.traffic .finding { margin-top: 2px; }
+.project.headline { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: center; border: 0; background: none; }
+.project.headline .media { order: 1; rotate: 1deg; }
+.project.headline .figure { margin: 0; }
+.project.headline .work-text { padding: 0; }
+.quote { margin-top: 26px !important; font-family: var(--font-display), Arial, sans-serif; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; text-wrap: balance; }
+.quote + .found { margin-top: 12px; }
+.finding + .found { margin-top: 2px; }
+.nfwm .work-text { padding-bottom: 6px !important; }
+.screen { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; filter: url("#boil-1"); }
+.window .back { fill: var(--sheet); }
+.window .edge { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; filter: url("#boil-2"); }
+.window .tint { opacity: 0.8; }
 .project .shot, .project .figure { margin: 8px 8px 0; }
 .project .figure { padding: 12px 14px 6px; }
 .media { position: relative; }
-.project .media { position: static; }
 /* Figures stand on top of the cards and pictures. Those that sit let their legs hang over the edge. */
 .on-top { position: absolute; z-index: 1; bottom: calc(100% - 4px); right: 24px; }
 .reader { bottom: calc(100% - 30px); right: auto; left: 30px; }
 .gardener { right: 50%; translate: 50% 0; }
 .courier { right: 0; }
 /* Cars and bicycles fade in and out at the edges instead of being cut off. */
-.traffic, .courier { mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-.traffic { mask-image: linear-gradient(90deg, transparent, #000 14%); }
-.project .shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-.project .figure svg { width: 82%; margin-inline: auto; }
+.on-top.traffic, .courier { mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.on-top.traffic { mask-image: linear-gradient(90deg, transparent, #000 14%); }
+.project.forest .shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .project .work-text { padding: 18px 24px 22px; }
 
 .more-works { margin-top: 72px; }
@@ -217,7 +229,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .more { padding: 4px 0 8px; }
 .more p + p { margin-top: 10px; }
 
-/* The tint says what kind of thing each card is. Cards without a picture share the last row. */
+/* The tint says what kind of thing each card is. */
 .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 100px; }
 .project, .row, .card { scroll-margin-top: 48px; }
 .pond { position: relative; }
@@ -229,7 +241,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .card h3 + p { margin-top: 10px; }
 .card p { font-size: 16px; line-height: 1.55; }
 .card .quiet { font-size: 15px; }
-.card:nth-child(n + 6) { grid-column: span 3; }
+.card:last-child { grid-column: 1 / -1 !important; }
 .card:first-child, .card:nth-child(5) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .card:first-child .card-text, .card:nth-child(5) .card-text { padding: 28px 40px; }
 
@@ -356,7 +368,6 @@ footer .back { fill: #a9d2ee; }
   .plane { --drop: 180px; top: 4px; width: 150px; }
   .painter { position: absolute; right: -14px; bottom: calc(100% - 8px); width: 72px !important; margin: 0; }
   .what { margin-top: 22px; }
-  .trio { row-gap: 128px; }
   .works-page { width: calc(100% - 12px); max-height: calc(100dvh - 12px); }
   .works-page > header { padding: 6px 10px 6px 14px; }
   .works-list { padding: 0 8px 28px; }
@@ -364,8 +375,13 @@ footer .back { fill: #a9d2ee; }
   .night { width: 100%; }
   .about { grid-template-columns: 1fr; }
   .me { position: relative; top: 0; }
-  .trio { grid-template-columns: 1fr; }
-  .project:nth-child(3) { width: auto; }
+  .features { grid-template-columns: 1fr; row-gap: 128px; }
+  .traffic .work-text, .project.headline { grid-template-columns: 1fr; }
+  .project .work-text { padding: 18px 20px 20px; }
+  .project.headline { gap: 92px; }
+  .project.headline .work-text { padding: 0 4px; }
+  /* One road of the dashboard fills a phone; the whole picture is a tap away. */
+  .traffic .shot img { aspect-ratio: 0.85; object-fit: cover; object-position: 0 0; }
   .row { grid-template-columns: 1fr; gap: 20px; }
   .cards, .card:first-child { grid-template-columns: 1fr; }
   .card:first-child .card-text { padding: 20px 22px 22px; }
@@ -423,12 +439,16 @@ footer .back { fill: #a9d2ee; }
 
   /* Each figure draws itself once, when it comes into view. */
   .bar { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.02s), fill 0.15s; }
+  /* Loose windows snap into place, and slide when another panel is picked. */
+  .window { transform-box: fill-box; transform-origin: center; transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.25s + var(--i) * 0.15s); }
+  .window rect { transition: x 0.5s, y 0.5s, width 0.5s, height 0.5s; transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1); }
   .sweep { clip-path: inset(-10px 0 -10px 0); transition: clip-path 1.3s cubic-bezier(0.4, 0, 0.2, 1); }
   [data-seen] .route { stroke-dasharray: 1; animation: trace 2.2s cubic-bezier(0.5, 0, 0.3, 1); }
   @media (scripting: enabled) {
     .figure:not([data-seen]) .bar { transform: scaleY(0); }
     .figure:not([data-seen]) .sweep { clip-path: inset(-10px 100% -10px 0); }
     .figure:not([data-seen]) .route { opacity: 0; }
+    .figure:not([data-seen]) .window { transform: translate(calc((1 - var(--i)) * 62px), calc(var(--i) * 22px - 16px)) rotate(calc(var(--i) * 9deg - 8deg)) scale(0.72); }
   }
 
   .time li::before { transition: background-color 0.3s, border-color 0.3s; }

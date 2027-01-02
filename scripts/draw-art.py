@@ -111,22 +111,6 @@ def bezier(*p):
     return (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d
 
 
-def balloon():
-    pg = Page(620, 680)
-    seam = lambda k: np.vstack([bezier((310, 18), (310 + 168 * k, 18), (310 + 282 * k, 145), (310 + 282 * k, 298)), bezier((310 + 282 * k, 298), (310 + 282 * k, 446), (310 + 144 * k, 556), (310 + 72 * k, 660))]) + [0, 0]
-    ks = [-1, -0.76, -0.36, 0.03, 0.4, 0.73, 1]
-    for i, c in enumerate(["red", "orange", "yellow", "green", "blue", "purple"]):
-        region = shape(620, 680, np.vstack([seam(ks[i]), seam(ks[i + 1])[::-1]]))
-        pg.scribble(region, c, 17, rng.uniform(-1.4, -0.5), 0.75, 0.5)
-        pg.scribble(region, c, 11, rng.uniform(-1.9, -0.2), 1.9, 0.72, 0.3)
-    for k in ks:
-        pg.line(seam(k), width=rng.uniform(5, 8), press=0.85)
-    for y, b in ((258, 105), (380, 110)):
-        half = 278 if y < 300 else 250
-        pg.line(bezier((310 - half, y), (310 - half * 0.5, y + b * 0.8), (310 + half * 0.5, y + b * 0.75), (310 + half, y - 6)), width=6)
-    pg.save("balloon", 78)
-
-
 def sky():
     w, h = 1800, 740
     pg = Page(w, h)
@@ -251,22 +235,22 @@ def painted(pg, region, colors, line="ink", width=6, slip=3, shade=None):
 
 
 def title():
-    """WILD, each letter painted in three sets of crayons for the painter to swap between."""
+    """WILD, painted with a full brush."""
     letters = {
         "w": (262, [[(30, 48), (58, 130), (84, 212)], [(84, 212), (108, 150), (134, 84)], [(134, 84), (154, 150), (178, 216)], [(178, 216), (206, 130), (232, 34)]]),
         "i": (116, [[(62, 36), (55, 120), (58, 214)], [(28, 40), (92, 34)], [(26, 216), (90, 210)]]),
         "l": (172, [[(44, 32), (38, 120), (42, 212)], [(42, 212), (90, 214), (142, 202)]]),
         "d": (206, [[(46, 40), (42, 130), (48, 214)], bezier((34, 38), (150, 22), (216, 132), (150, 184)), bezier((150, 184), (122, 212), (80, 218), (36, 214))]),
     }
-    coats = {"w": ["blue", "red", "orange"], "i": ["red", "orange", "purple"], "l": ["orange", "green", "blue"], "d": ["green", "blue", "red"]}
-    mixed = {"blue": "purple", "red": "orange", "orange": "yellow", "green": "blue", "purple": "red"}
+    ink = np.array([0x23, 0x29, 0x3a]) / 255  # the same ink as the rest of the title
     for name, (w, lines) in letters.items():
         w, h = w + 24, 270
         region = brush(w, h, [np.asarray(l) + [12, 10] for l in lines], 38)
-        for n, c in enumerate(coats[name]):
-            pg = Page(w, h)
-            painted(pg, region, [c, mixed[c]])
-            pg.save(f"wild-{name}-{n}", 80)
+        pg = Page(w, h)
+        far = distance_transform_edt(~region) - distance_transform_edt(region)
+        pg.rgb[:] = ink
+        pg.a = np.clip(0.5 - far + (pg.tooth - 0.5) * 3.2, 0, 1)
+        pg.save(f"wild-{name}", 80)
 
 
 def weather():
@@ -301,6 +285,57 @@ def weather():
     pg.save("sun", 80)
 
 
+def ring():
+    """A circle gone round a few times, for the badge of a role."""
+    global rng
+    rng = np.random.default_rng(3)
+    pg = Page(240, 240)
+    t = np.linspace(0, 1, 90)
+    for i in range(3):
+        a = 0.6 + i * 2 + t * 6.7
+        pg.stroke(np.c_[120 + (100 + rng.normal(0, 3)) * np.cos(a), 120 + (99 + rng.normal(0, 3)) * np.sin(a)] + rng.normal(0, 3, 2), rng.uniform(5, 9), 0.84 - i * 0.12, "ink")
+    pg.save("ring", 80)
+
+
+def airplane():
+    """A toy plane in the same crayons, drawn part by part, with its propeller on a sheet of its own."""
+    global rng
+    rng = np.random.default_rng(12)
+    w, h = 640, 250
+    sheet = Page(w, h)
+
+    def add(pts, colors, width=6, dx=0):
+        part = Page(w, h)
+        painted(part, shape(w, h, np.asarray(pts, float) + rng.normal(0, 1.5, (len(pts), 2))), colors, "ink", width, 2.5)
+        k = part.a[..., None]
+        new = k + sheet.a[..., None] * (1 - k)
+        sheet.rgb = (part.rgb * k + sheet.rgb * sheet.a[..., None] * (1 - k)) / np.maximum(new, 1e-6)
+        sheet.a = new[..., 0]
+
+    t = np.linspace(0, 1, 120)  # puffs of smoke left behind, looping a little
+    sheet.stroke(np.c_[18 + t * 172 + 15 * np.cos(t * 26), 142 + 15 * np.sin(t * 26) * t], 7, 0.66, "blue")
+    for y, x0 in ((112, 96), (172, 74)):
+        sheet.stroke([[x0, y], [x0 + 46, y + rng.normal(0, 4)], [x0 + 92, y]], 6, 0.6, "sky")
+    add([(330, 96), (372, 42), (412, 38), (404, 98)], ["orange", "yellow"])  # the far wing
+    add([(214, 120), (186, 42), (226, 36), (282, 108)], ["blue", "purple"])  # the fin
+    add(np.vstack([bezier((206, 124), (290, 88), (420, 76), (520, 104)), bezier((520, 104), (572, 120), (568, 168), (508, 180)), bezier((508, 180), (400, 196), (290, 172), (206, 142))]), ["red", "orange"], 7)
+    add([(200, 126), (160, 112), (168, 98), (258, 120), (248, 136)], ["blue", "purple"])  # the tailplane
+    add(np.vstack([bezier((398, 92), (410, 46), (462, 48), (478, 96))]), ["sky", "sky"])  # the window
+    for x in (292, 330, 368):
+        a = np.linspace(0, 6.28, 14)
+        add(np.c_[x + 11 * np.cos(a), 124 + 12 * np.sin(a)], ["sky", "sky"], 5)
+    add([(344, 146), (420, 146), (372, 228), (318, 232)], ["yellow", "orange"])  # the near wing
+    add(np.vstack([bezier((526, 108), (566, 118), (564, 164), (518, 176)), [[530, 142]]]), ["yellow", "orange"])  # the nose
+    for x in (446, 486):  # the wheels
+        sheet.line([[x, 184], [x + 3, 206]], "ink", 5)
+        a = np.linspace(0, 6.28, 16)
+        add(np.c_[x + 4 + 14 * np.cos(a), 218 + 14 * np.sin(a)], ["ink", "blue"], 5)
+    sheet.save("plane", 80)
+    blade = Page(60, 190)
+    painted(blade, brush(60, 190, [[(30, 18), (26, 60), (30, 95)], [(30, 95), (35, 132), (30, 172)]], 19), ["brown", "orange"], "ink", 5, 2)
+    blade.save("propeller", 80)
+
+
 def hero():
     global rng
     rng = np.random.default_rng(7)
@@ -310,7 +345,6 @@ def hero():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    balloon()
     sky()
     for name, c, w in (("frame-ink-1", "ink", 6), ("frame-ink-2", "ink", 7), ("frame-yellow-1", "yellow", 15), ("frame-yellow-2", "yellow", 17), ("frame-purple", "purple", 12)):
         frame(name, c, w)
@@ -355,6 +389,8 @@ def main():
     Image.fromarray(np.dstack([np.zeros((300, 300, 3)), tooth * 255]).astype("uint8"), "RGBA").save(OUT / "tooth.webp", quality=40, alpha_quality=70, method=6)
     Image.fromarray(np.dstack([np.zeros((300, 300, 3)), 255 - tooth * 190]).astype("uint8"), "RGBA").save(OUT / "wax.webp", quality=40, alpha_quality=70, method=6)
     hero()
+    ring()
+    airplane()
 
 
 if __name__ == "__main__":

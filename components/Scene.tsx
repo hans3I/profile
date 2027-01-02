@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { pen } from "@/lib/pen";
 import { SCENES } from "@/lib/scenes";
+import { watchSky } from "@/lib/sky";
 
 type State = { hit: number; near: number; dt: number };
 /** Pencils of different colours lie on the desk; each scene picks one up. */
@@ -55,21 +56,28 @@ export default function Scene({ name, className = "" }: { name: string; classNam
     const stop = new AbortController(), { signal } = stop;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const s: State = { hit: 99, near: 0, dt: 0 };
-    let over = false, before = 0, seconds = 1 + name.length * 1.37, visible = false;
+    let over = false, before = 0, seconds = 1 + name.length * 1.37, visible = false, live = 0;
     const seed = Math.floor(Math.random() * 900), style = getComputedStyle(canvas), dark = !!canvas.closest(".ending");
     const ink = dark ? style.color : any(PENCILS), paper = style.getPropertyValue("--sheet").trim() || "#fff";
 
     const render: Running = (now) => {
-      s.dt = before ? Math.min(0.12, (now - before) / 1000) : 0;
-      before = now;
+      // While the airplane passes, everything in the scene stops except the eyes.
+      const sky = watchSky(now), dt = before ? Math.min(0.12, (now - before) / 1000) : 0;
+      s.dt = sky.on ? 0 : dt;
+      before = now; live += dt;
       seconds += s.dt; s.hit += s.dt;
-      s.near += ((over ? 1 : 0) - s.near) * (1 - Math.exp(-s.dt * 9));
+      s.near += ((over ? 1 : 0) - s.near) * (1 - Math.exp(-dt * 9));
       const scale = (canvas.clientWidth / w) * Math.min(2, devicePixelRatio), width = Math.round(w * scale), height = Math.round(h * scale);
       if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.lineCap = ctx.lineJoin = "round";
-      draw(pen(ctx, seconds, ink, paper, seed), seconds, s, { w, h, canvas });
+      let gaze = null;
+      if (sky.look > 0) {
+        const r = canvas.getBoundingClientRect(), k = w / r.width;
+        gaze = { x: (sky.x - r.left) * k, y: (sky.y - r.top) * k, look: sky.look };
+      }
+      draw(pen(ctx, seconds, ink, paper, seed, live, gaze), seconds, s, { w, h, canvas });
       rub(ctx, scale);
     };
     const update = () => {

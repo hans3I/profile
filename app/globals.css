@@ -80,13 +80,13 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 .crew { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
 .crew canvas { position: absolute; left: 0; top: 0; width: 150px; height: 150px; transform-origin: 0 0; }
 
-/* The sky. The balloon floats behind the title, and the portrait stands in the front wave. */
+/* The sky. An airplane crosses behind the title, and the portrait stands in the front wave. */
 .hero { position: relative; overflow: clip; }
 .hero::before { content: ""; position: absolute; inset: 0; background: url("/art/sky.webp") center top / max(100%, 1300px) auto; opacity: 0.8; }
 .hero .wrap { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; min-height: 560px; padding-top: 48px; }
 .hero h1 { position: relative; z-index: 2; align-self: flex-start; padding-top: 28px; line-height: 1.02; pointer-events: none; }
-/* A little white paint around the letters keeps them readable over the balloon. */
-.hero h1 .word { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 1px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 3px #fff); }
+/* A little white paint around the letters keeps them readable over the sky. */
+.hero h1 .word, .paint { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 1px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 3px #fff); }
 .last { display: flex; align-items: flex-end; line-height: 1; }
 .photo { position: relative; flex: none; width: 300px; }
 .portrait { position: relative; z-index: 1; border-radius: 150px 150px 0 0; }
@@ -95,25 +95,22 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 .hero .water { position: absolute; left: 0; right: 0; bottom: -1px; fill: url(#paper); pointer-events: none; }
 .hero .back { fill: #8fcbee; }
 .hero .front { z-index: 2; }
-.balloon { position: absolute; z-index: 0; left: 225px; top: 12px; width: 280px; }
-.balloon img { rotate: 1.5deg; }
-.balloon .scene { margin: -5px auto 0; }
+.plane { --drop: 330px; position: absolute; z-index: 1; left: 55%; top: 8px; width: 270px; pointer-events: none; }
+.propeller { position: absolute; left: 85.2%; top: 31%; width: 6.4%; }
 .hero .cloud, .hero .sun { position: absolute; }
 .hero .one { left: 560px; top: 44px; width: 185px; }
 .hero .two { left: -150px; top: 236px; width: 150px; rotate: -4deg; }
 .hero .three { right: 20px; top: 8px; width: 120px; rotate: 3deg; }
 .hero .sun { right: -130px; top: 34px; width: 170px; }
-.wild { position: relative; display: flex; align-items: flex-end; margin-left: 6px; font-size: 2.35em; line-height: 0.78; }
-/* Drawn by title() in scripts/draw-art.py. The painter swaps the crayons. */
+.wild { position: relative; display: flex; align-items: flex-end; margin-left: 0.12em; font-size: 2.35em; line-height: 0.78; }
+/* Drawn by title() in scripts/draw-art.py. */
 .paint { display: flex; align-items: flex-end; margin: -0.1em 0 -0.1em -0.05em; }
 .letter { flex: none; height: 0.96em; background: var(--c) center / 100% 100%; }
 .letter + .letter { margin-left: -0.09em; }
-.letter.w { --c: var(--c1, url("/art/wild-w-0.webp")); aspect-ratio: 286 / 270; rotate: -3deg; }
-.letter.i { --c: var(--c2, url("/art/wild-i-0.webp")); aspect-ratio: 140 / 270; rotate: 3deg; translate: 0 0.04em; }
-.letter.l { --c: var(--c3, url("/art/wild-l-0.webp")); aspect-ratio: 196 / 270; rotate: -2deg; translate: 0 -0.03em; }
-.letter.d { --c: var(--c4, url("/art/wild-d-0.webp")); aspect-ratio: 230 / 270; rotate: 4deg; translate: 0 0.02em; }
-.trail { width: 0.42em; height: 0.4em; margin: 0 2px 0.08em 0; overflow: visible; }
-.trail path { fill: none; stroke: var(--red); stroke-linecap: round; stroke-linejoin: round; }
+.letter.w { --c: url("/art/wild-w.webp"); aspect-ratio: 286 / 270; rotate: -3deg; }
+.letter.i { --c: url("/art/wild-i.webp"); aspect-ratio: 140 / 270; rotate: 3deg; translate: 0 0.04em; }
+.letter.l { --c: url("/art/wild-l.webp"); aspect-ratio: 196 / 270; rotate: -2deg; translate: 0 -0.03em; }
+.letter.d { --c: url("/art/wild-d.webp"); aspect-ratio: 230 / 270; rotate: 4deg; translate: 0 0.02em; }
 .painter { flex: none; margin: 0 0 -34px -18px; pointer-events: auto; }
 
 section { padding-top: var(--gap); scroll-margin-top: -48px; }
@@ -220,6 +217,44 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .time li:last-child { padding-bottom: 40px; }
 .time li:last-child::after { content: ""; position: absolute; z-index: 1; left: -40px; bottom: 6px; width: 13px; height: 12px; border: solid #b9d6ea; border-width: 0 3px 3px 0; transform: rotate(45deg); }
 .time[data-done] li:last-child::after { border-color: var(--blue); }
+.see-role { margin-top: 6px; padding: 7px 15px; border: 0; background: url("/art/frame-ink-2.webp") center / 100% 100%; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.time li:nth-child(even) .see-role { background-image: url("/art/frame-ink-1.webp"); rotate: -0.8deg; }
+.see-role:hover { background-image: url("/art/frame-ink-1.webp"), url("/art/button.webp"); background-size: 100% 100%; }
+
+/* A page about one role, laid over the sketchbook. */
+:root:has(.role[open]) { overflow: hidden; padding-right: var(--bar, 0); }
+.role { width: min(860px, 100% - 32px); max-width: none; max-height: min(840px, 100dvh - 40px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 14px solid transparent; border-image: url("/art/frame-ink-1.webp") 52 / 1 / 3px stretch; background: var(--sheet) url("/art/paper.webp") 0 0 / 320px; color: var(--ink); }
+.role::backdrop { background: rgb(28 37 64 / 0.62); }
+.role-page { padding: 18px 26px 30px; }
+.role header { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-bottom: 22px; }
+.role header p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; }
+.badge { display: grid; place-items: center; width: 96px; height: 96px; background: url("/art/ring.webp") center / 100% 100%, var(--patch) center / 76% no-repeat; font: 400 24px/1 var(--font-display), Arial, sans-serif; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; rotate: -4deg; }
+.kind { padding: 0 8px 3px 2px; background: var(--swash) 0 100% / 100% 0.6em no-repeat; font-size: 15px; font-weight: 650; }
+.shut { align-self: start; width: 44px; height: 44px; padding: 9px; border: 0; background: none; color: inherit; cursor: pointer; }
+.shut svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.shut:hover { color: #c5303a; rotate: 6deg; }
+.role .shot { position: relative; background: var(--sheet); }
+.role .scene { width: 100% !important; }
+.photos { display: grid; gap: 14px; }
+.photos .shot { aspect-ratio: 16 / 9; }
+.photos img { object-fit: cover; }
+.did { margin-top: 24px; }
+.did ul { display: grid; gap: 10px; margin-top: 12px; }
+.did li { position: relative; max-width: 66ch; padding-left: 24px; }
+.did li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 12px; height: 9px; background: var(--ink); border-radius: 60% 40% 55% 45%; rotate: -14deg; }
+.did ul + h3 { margin-top: 24px; }
+.did h3 + p { margin-top: 8px; }
+@media (min-width: 761px) {
+  .photos[data-count="2"] { grid-template-columns: 1fr 1fr; }
+  .photos[data-count="3"] { grid-template-columns: 2fr 1fr; }
+  .photos[data-count="3"] .shot { aspect-ratio: auto; min-height: 130px; }
+  .photos[data-count="3"] .shot:first-child { grid-row: span 2; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  .role-page { padding: 8px 8px 20px; }
+  .role header { grid-template-columns: 1fr auto; gap: 12px; }
+  .badge { display: none; }
+}
 .time h3 + p { margin-bottom: 4px; }
 
 .tools { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; min-height: 420px; margin-top: 56px; }
@@ -268,8 +303,8 @@ footer .back { fill: #a9d2ee; }
   .hero .wrap { min-height: 500px; }
   .photo { width: 250px; }
   .hero .one, .hero .sun { display: none; }
-  .balloon { left: 150px; width: 250px; }
-  .painter { width: 92px !important; }
+  .plane { --drop: 270px; width: 220px; }
+  .painter { width: 92px !important; margin-left: 4px; }
   .row { grid-template-columns: 5fr 6fr; gap: 32px; }
   .about { grid-template-columns: 1fr 1fr; gap: 48px; }
   .me { padding: 24px; }
@@ -284,9 +319,8 @@ footer .back { fill: #a9d2ee; }
   .hero .wrap { flex-direction: column; align-items: flex-start; gap: 20px; min-height: 0; padding-top: 16px; }
   .photo { width: 200px; align-self: center; margin-top: 62px; }
   .peek { width: 84px !important; }
-  .balloon { left: auto; right: 0; top: 4px; width: 190px; }
-  .balloon .scene { width: 118px !important; }
-  .painter { position: absolute; right: 0; top: 70%; width: 78px !important; margin: 0; }
+  .plane { --drop: 180px; top: 4px; width: 150px; }
+  .painter { position: absolute; left: calc(100% - 74px); top: 66%; width: 78px !important; margin: 0; }
   .trio { row-gap: 128px; }
   .puller { width: 88px !important; }
   .night { width: 100%; }
@@ -309,6 +343,7 @@ footer .back { fill: #a9d2ee; }
 }
 /* Small movements. None of them run when the visitor asks for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  .role[open] { animation: page-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
   html { scroll-behavior: smooth; interpolate-size: allow-keywords; }
   a, button { transition: color 0.15s, background-color 0.15s; }
   button:active { transform: scale(0.97); }
@@ -316,15 +351,14 @@ footer .back { fill: #a9d2ee; }
   .water .front { animation: drift 24s linear infinite; }
   .water .back { animation: drift 38s linear infinite reverse; }
   .letter { animation: plop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.2s + var(--i) * 0.1s) backwards; }
-  .balloon { animation: float 7s ease-in-out infinite; transform-origin: 50% 20%; }
+  /* components/Plane.tsx flies it in from here. Without scripts it stays parked in the sky. */
+  @media (scripting: enabled) { .plane { left: 0; translate: -400px 0; } }
+  .propeller { animation: spin 0.16s steps(2, jump-none) infinite alternate; }
   .cloud { animation: sway 14s ease-in-out infinite; }
   .cloud.two { animation-duration: 19s; animation-direction: reverse; }
   /* Icons are redrawn a few times a second, like the figures. */
   .doodle, .star { animation: boil 0.48s steps(1) infinite; }
 
-  .trail path { stroke-dasharray: 1; animation: streak 5s ease-in-out infinite; }
-  .trail path:nth-child(2) { animation-delay: 0.18s; }
-  .trail path:nth-child(3) { animation-delay: 0.36s; }
 
   .nav ul::after { transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s; }
 
@@ -369,5 +403,5 @@ footer .back { fill: #a9d2ee; }
 @keyframes found { 0%, 60% { background: var(--yellow); box-shadow: 0 0 0 6px var(--yellow); } }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2.5deg); } }
-@keyframes streak { 0% { stroke-dashoffset: 1; } 14%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes spin { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(26px) rotate(-1.5deg); } }

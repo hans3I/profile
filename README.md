@@ -35,6 +35,9 @@ components/Scene.tsx     One moving drawing; lib/scenes.js holds all fourteen
 lib/stick.js, lib/pen.js How the figures stand and move, and the pencil and crayons
 lib/doodles.ts           Icons from Oreo Doodle Icons (MIT, licence inside)
 scripts/draw-art.py      Draws the crayon, pencil and watercolour textures in public/art
+components/Role.tsx      The page about a role that opens from the timeline
+components/Plane.tsx     The airplane and its four flights
+lib/sky.js               Where the airplane is, so the stick figures can watch it
 components/Scrawl.tsx    Lettering in which no two letters sit the same way
 components/Figures.tsx   The figures drawn from real results, with their data
 components/Ending.tsx    The email button and the Jakarta clock

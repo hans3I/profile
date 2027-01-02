@@ -7,6 +7,8 @@ import Figure from "@/components/Figures";
 import MoreWorks from "@/components/MoreWorks";
 import Nav from "@/components/Nav";
 import Numbers from "@/components/Numbers";
+import Plane from "@/components/Plane";
+import Role from "@/components/Role";
 import Scene from "@/components/Scene";
 import Scrawl from "@/components/Scrawl";
 import Toolbox from "@/components/Toolbox";
@@ -69,25 +71,10 @@ const DRAWN: Record<string, { icon: DoodleName; color: string; scene?: string }>
   detektif: { icon: "search", color: "orange" },
 };
 
-/** The colourful balloon that floats behind the title, with its pilot. */
-function Balloon() {
-  return (
-    <div className="balloon" aria-hidden="true">
-      <Image src="/art/balloon.webp" width={620} height={680} alt="" sizes="290px" loading="eager" />
-      <Scene name="pilot" />
-    </div>
-  );
-}
-
-/** WILD drawn by hand in crayon, with a jagged trail behind it and a painter still at work. */
+/** WILD painted by hand, with a painter still at work. */
 function Wild() {
   return (
     <span className="wild">
-      <svg className="trail" viewBox="0 0 64 60">
-        <path pathLength="1" strokeWidth="4" d="M62 10L41 17L48 22L17 25" />
-        <path pathLength="1" strokeWidth="7" d="M60 30L33 33L43 41L4 44" />
-        <path pathLength="1" strokeWidth="5" d="M63 49L45 49L51 55L27 58" />
-      </svg>
       <span className="paint">{["w", "i", "l", "d"].map((letter, i) => <span key={letter} className={`letter ${letter}`} style={{ "--i": i } as CSSProperties} />)}</span>
       <Scene name="painter" className="painter" />
     </span>
@@ -172,7 +159,7 @@ export default function Home() {
         <div className="stage">
           <header className="hero" id="hero">
             <div className="wrap">
-              <Balloon />
+              <Plane />
               {["one", "two", "three"].map((name, i) => <Image key={name} className={`cloud ${name}`} src={`/art/cloud-${i + 1}.webp`} width={350} height={210} alt="" sizes="190px" />)}
               <Image className="sun" src="/art/sun.webp" width={360} height={360} alt="" sizes="170px" />
               <h1>
@@ -205,6 +192,7 @@ export default function Home() {
                     <h3>{t.where}</h3>
                     <p><Numbers>{t.what}</Numbers></p>
                     {t.more?.map((m) => <p key={m} className="quiet">{m}</p>)}
+                    {t.role && <Role name={t.where} when={t.when} role={t.role} />}
                   </li>
                 ))}
               </ol>

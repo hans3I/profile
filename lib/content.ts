@@ -276,20 +276,52 @@ export const TOOLBOX: { title: string; skills: { name: string; used: Use[] }[] }
   },
 ];
 
-export const TIMELINE: { when: string; where: string; what: string; more?: string[] }[] = [
+/** One page about a role. Put photos in public/roles and list them in `photos` (up to three, the first one large);
+    until then an animated drawing takes their place. */
+export type Role = {
+  badge: string; color: "red" | "orange" | "yellow" | "green" | "blue" | "purple"; kind: string; title: string;
+  did: string[]; learned?: string; scene: string; photos?: { src: string; alt: string }[];
+};
+
+export const TIMELINE: { when: string; where: string; what: string; more?: string[]; role?: Role }[] = [
   { when: "2021 to 2024", where: "SMAK 4 Penabur Jakarta", what: "Science track", more: [
     "Informatics & Technology Science Club: C++, algorithms, data visualisation, web programming, microcontrollers and sensors",
     // The word joiner keeps OSN-K on one line.
     "Trained for contests, from the PENABUR selection to the OSN-\u2060K Informatics stage",
   ] },
   { when: "2024 to now", where: "Universitas Padjadjaran", what: "Bachelor’s in Informatics Engineering, GPA 3.59/4.00" },
-  { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students" },
-  { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants" },
-  { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association" },
-  { when: "November to December 2026", where: "Yayasan Wiyata Bakti Cendekia", what: "Requirements and UX intern on a digital clinic, in a team of 15 students", more: [
-    "Worked on the web admin side of a telemedicine service with apps for patients and health workers",
-    "Takeaway: settle the first phase early, and check that the prototype and the database agree before coding",
-  ] },
+  { when: "May 2025 to January 2026", where: "BEM Kema FMIPA", what: "In charge of academic and career development programs for students", role: {
+    badge: "BEM", color: "orange", kind: "Student organisation", scene: "planner",
+    title: "Person in charge, academic and career development",
+    did: [
+      "Coordinated academic and career development programs for students",
+      "Managed how the programs were carried out",
+      "Managed the team behind them",
+    ],
+  } },
+  { when: "October to December 2025", where: "AKAR 2025", what: "Liaison officer and mentor to participants", role: {
+    badge: "AKAR", color: "green", kind: "Event", scene: "mentor",
+    title: "Liaison officer and mentor",
+    did: [
+      "Supported the coordination of participants",
+      "Helped keep communication with participants going",
+      "Supported the mentoring activities",
+    ],
+  } },
+  { when: "February to December 2026", where: "HIMATIF", what: "Scientific affairs staff in the informatics student association", role: {
+    badge: "HIMA", color: "blue", kind: "Student organisation", scene: "lab",
+    title: "Scientific affairs staff",
+    did: ["Contributed to scientific and academic initiatives within HIMATIF, the informatics student association at Universitas Padjadjaran"],
+  } },
+  { when: "November to December 2026", where: "Yayasan Wiyata Bakti Cendekia", what: "Requirements and UX intern on a digital clinic, in a team of 15 students", role: {
+    badge: "WBC", color: "purple", kind: "Internship", scene: "clinic",
+    title: "Requirements and UX intern, digital clinic project",
+    did: [
+      "Worked on requirements and UX in the web admin squad of a telemedicine service, which has separate apps for patients and health workers",
+      "As a team of 15 students, we turned the foundation’s needs into requirements, prototypes and a database design, then coded and tested the first phase",
+    ],
+    learned: "Settle the first phase early, and check the prototype against the database before coding. That is how gaps such as missing payment statuses show up in time.",
+  } },
 ];
 
 export const EMAIL = "hanselstevb6@gmail.com";

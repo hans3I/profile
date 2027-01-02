@@ -107,7 +107,7 @@ h3 .doodle { flex: none; margin: -0.35em 0 -0.1em; }
 /* Until the script draws the real rope, a straight one holds the picture. */
 .photo:has(.rope:not([d]))::before { content: ""; position: absolute; left: calc(50% - 4px); top: 0; width: 8px; height: calc(var(--rope) + 14px); background: #d9a860; border: solid var(--ink); border-width: 0 1.5px; }
 .hang { position: relative; aspect-ratio: 900 / 1180; transform-origin: 50% 3.73%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.portrait { position: absolute; left: 15%; top: 16%; width: 70%; height: 76.4%; object-fit: cover; object-position: 42% 50%; }
+.portrait { position: absolute; left: 15%; top: 16%; width: 70%; height: 76.4%; object-fit: cover; }
 .wood { position: relative; }
 .peek { position: absolute; z-index: 2; left: 84%; bottom: 86.6%; width: 80px !important; translate: -50% 0; }
 .hero .water { position: absolute; left: 0; right: 0; bottom: -1px; fill: url(#paper); pointer-events: none; }
